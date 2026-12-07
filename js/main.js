@@ -9,6 +9,11 @@ if (themeButton) {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     localStorage.setItem("theme", next);
+
+    // Short spin as the sun turns into the moon or back
+    themeButton.classList.remove("spin");
+    void themeButton.offsetWidth; // restart the animation
+    themeButton.classList.add("spin");
   });
 }
 

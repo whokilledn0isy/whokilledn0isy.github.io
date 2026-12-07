@@ -913,3 +913,29 @@ em {
 .footer-links small {
   min-height: 1.6em;
 }
+
+/* ---------- Header button animations ---------- */
+
+/* GitHub cat does a small pixel hop on hover */
+.icon-btn[href*="github"]:hover svg {
+  animation: icon-hop 0.4s steps(1, end) 1;
+}
+
+@keyframes icon-hop {
+  0%   { transform: translateY(0); }
+  20%  { transform: translateY(-2px); }
+  40%  { transform: translateY(-4px); }
+  60%  { transform: translateY(-2px); }
+  80%  { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
+
+/* Sun and moon spin in when the theme changes */
+.theme-toggle.spin svg {
+  animation: icon-spin 0.45s steps(6, end) 1;
+}
+
+@keyframes icon-spin {
+  from { transform: rotate(-180deg) scale(0.4); }
+  to   { transform: rotate(0) scale(1); }
+}
