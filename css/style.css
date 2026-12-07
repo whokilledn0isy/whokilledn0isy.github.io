@@ -158,6 +158,8 @@ em {
   font-weight: 700;
   font-size: 1.35rem;
   letter-spacing: -0.02em;
+  /* Playfair draws 0 like a small o by default. Lining numbers keep the zero readable. */
+  font-variant-numeric: lining-nums;
 }
 
 /* Pixel character logo */
