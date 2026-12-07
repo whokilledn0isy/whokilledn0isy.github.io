@@ -19,7 +19,7 @@ Every page has the same navigation bar, a GitHub icon that links to this reposit
 
 The site uses a dark look with a deep purple accent. The light theme uses a lighter shade of the same purple.
 Your choice of theme is saved in the browser with `localStorage`, so it stays the same on every page and the next visit.
-The home page has a soft purple liquid background that follows your mouse. About and Projects have light rays instead. On Projects a roadmap line connects the projects and draws itself as you scroll. Headings appear with a pixelate effect. Blocks fade in as you scroll, the cards move a little with the page, and the home page shows your local time.
+The home page has a soft purple liquid background that follows your mouse. About and Projects have light rays instead. On Projects a roadmap line connects the projects and draws itself as you scroll. Headings appear letter by letter with a blur. Blocks fade in as you scroll, the cards move a little with the page, and the home page shows your local time.
 
 ## Folder structure
 
@@ -36,7 +36,7 @@ The home page has a soft purple liquid background that follows your mouse. About
 │   ├── liquid.js      Liquid background on the home page
 │   ├── pixel-logo.js  Pixel footer logo with a pixelate reveal
 │   ├── roadmap.js     Roadmap line on Projects that draws as you scroll
-│   └── pixel-text.js  Pixelate reveal for headings
+│   └── blur-text.js   Letter by letter heading animation
 ├── images           Profile photo, project images and noise texture
 └── README.md
 ```
