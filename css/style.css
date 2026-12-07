@@ -907,3 +907,9 @@ em {
   0%, 50% { opacity: 0.8; }
   50.01%, 100% { opacity: 0; }
 }
+
+/* Keep each footer line's height while it is still empty, so nothing jumps */
+.footer-links a,
+.footer-links small {
+  min-height: 1.6em;
+}
