@@ -513,7 +513,7 @@ em {
 }
 
 .card:hover .card-icon {
-  transform: rotate(45deg);
+  transform: scale(1.08);
 }
 
 .card-num {
