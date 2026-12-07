@@ -164,11 +164,12 @@ em {
   font-variant-numeric: lining-nums;
 }
 
-/* Pixel character logo */
+/* Pixel mascot logo */
 .logo-img {
-  height: 44px;
+  height: 48px;
   width: auto;
   flex-shrink: 0;
+  image-rendering: pixelated;
   transform-origin: bottom center;
   filter: drop-shadow(0 0 6px rgba(177, 151, 252, 0.45));
 }
@@ -177,18 +178,21 @@ em {
   filter: none;
 }
 
-/* Pixel style hop when the mouse is over the logo. steps() makes it move in jumps like an old game sprite. */
+/* Pixel hop. Every frame snaps to whole 4px steps, like an old game sprite. */
 .nav-logo:hover .logo-img {
-  animation: pixel-hop 0.6s steps(6) 1;
+  animation: pixel-hop 0.56s steps(1, end) 1;
 }
 
 @keyframes pixel-hop {
-  0%   { transform: translateY(0) scale(1, 1); }
-  15%  { transform: translateY(0) scale(1.15, 0.85); }
-  40%  { transform: translateY(-14px) scale(0.92, 1.1); }
-  60%  { transform: translateY(-14px) scale(0.95, 1.05); }
-  85%  { transform: translateY(0) scale(1.12, 0.88); }
-  100% { transform: translateY(0) scale(1, 1); }
+  0%     { transform: translateY(0) scale(1, 1); }
+  12.5%  { transform: translateY(0) scale(1.12, 0.88); }
+  25%    { transform: translateY(-8px) scale(0.94, 1.08); }
+  37.5%  { transform: translateY(-16px) scale(1, 1); }
+  50%    { transform: translateY(-20px) scale(1, 1); }
+  62.5%  { transform: translateY(-16px) scale(1, 1); }
+  75%    { transform: translateY(-8px) scale(0.96, 1.04); }
+  87.5%  { transform: translateY(0) scale(1.12, 0.88); }
+  100%   { transform: translateY(0) scale(1, 1); }
 }
 
 .nav-links {
