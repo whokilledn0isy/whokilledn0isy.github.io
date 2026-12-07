@@ -742,138 +742,37 @@ em {
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ---------- Letter by letter heading animation ---------- */
+/* ---------- Pixelate heading reveal ---------- */
 
-.blur-in .word {
-  display: inline-block;
-  white-space: nowrap;
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
-.blur-in .char {
-  display: inline-block;
+/* Hidden only when JavaScript runs, so the text is never lost */
+.js .pixel-in {
   opacity: 0;
-  transform: translateY(0.35em);
-  filter: blur(12px);
-  transition: opacity 0.7s ease-out,
-              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.8s ease-out,
-              color 0.4s;
 }
 
-.blur-in.in .char {
-  opacity: 1;
-  transform: none;
-  filter: blur(0);
+.js .pixel-in.in {
+  animation: pixel-reveal 0.7s steps(1, end) forwards;
+}
+
+@keyframes pixel-reveal {
+  0%   { opacity: 1; filter: url(#px-20); }
+  20%  { opacity: 1; filter: url(#px-14); }
+  40%  { opacity: 1; filter: url(#px-10); }
+  60%  { opacity: 1; filter: url(#px-6); }
+  80%  { opacity: 1; filter: url(#px-3); }
+  100% { opacity: 1; filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blur-in .char {
+  .js .pixel-in,
+  .js .pixel-in.in {
     opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-/* ---------- Project roadmap ---------- */
-
-.eyebrow {
-  text-align: center;
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-bottom: 1rem;
-}
-
-.roadmap {
-  position: relative;
-  z-index: 1;
-  max-width: 1000px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 5rem;
-  padding: 2rem 0;
-}
-
-.roadmap-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.roadmap-line path {
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.roadmap-track {
-  stroke: var(--line);
-  stroke-dasharray: 4 8;
-}
-
-.roadmap-progress {
-  stroke: var(--accent-text);
-  stroke-width: 3;
-  filter: drop-shadow(0 0 6px var(--glow));
-  transition: stroke-dashoffset 0.15s linear;
-}
-
-.roadmap-item {
-  position: relative;
-  width: calc(50% - 60px);
-}
-
-.roadmap-item.left { align-self: flex-start; }
-.roadmap-item.right { align-self: flex-end; }
-
-.roadmap-item .card {
-  min-height: 0;
-}
-
-/* Stop on the line next to each card */
-.roadmap-dot {
-  position: absolute;
-  top: 50%;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--line);
-  transform: translateY(-50%);
-  z-index: 1;
-  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
-}
-
-.roadmap-item.left .roadmap-dot { right: -69px; }
-.roadmap-item.right .roadmap-dot { left: -69px; }
-
-.roadmap-dot.reached {
-  background: var(--plate);
-  border-color: var(--accent-text);
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.25);
-}
-
-@media (max-width: 760px) {
-  .roadmap {
-    padding-left: 40px;
-    gap: 3rem;
-  }
-
-  .roadmap-item,
-  .roadmap-item.left,
-  .roadmap-item.right {
-    width: 100%;
-    align-self: stretch;
-  }
-
-  .roadmap-item.left .roadmap-dot,
-  .roadmap-item.right .roadmap-dot {
-    left: -41px;
-    right: auto;
+    animation: none;
   }
 }
