@@ -162,11 +162,15 @@ em {
   flex-shrink: 0;
   image-rendering: pixelated;
   transform-origin: bottom center;
-  filter: drop-shadow(0 0 6px rgba(177, 151, 252, 0.45));
+  /* 1px light outline around the mascot, plus a soft glow on the dark theme */
+  filter: drop-shadow(1px 0 0 #f3f0f8) drop-shadow(-1px 0 0 #f3f0f8)
+          drop-shadow(0 1px 0 #f3f0f8) drop-shadow(0 -1px 0 #f3f0f8)
+          drop-shadow(0 0 6px rgba(177, 151, 252, 0.45));
 }
 
 [data-theme="light"] .logo-img {
-  filter: none;
+  filter: drop-shadow(1px 0 0 #ffffff) drop-shadow(-1px 0 0 #ffffff)
+          drop-shadow(0 1px 0 #ffffff) drop-shadow(0 -1px 0 #ffffff);
 }
 
 /* Pixel hop. Every frame snaps to whole 4px steps, like an old game sprite. */
