@@ -667,6 +667,7 @@ em {
 }
 
 .footer-links small {
+  white-space: nowrap;
   margin-top: 1rem;
   color: var(--muted);
   opacity: 0.7;
