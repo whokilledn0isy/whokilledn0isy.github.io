@@ -285,12 +285,21 @@ em {
   min-height: 70vh;
 }
 
-/* WebGL light rays from the top of the hero */
-.light-rays {
+/* WebGL backgrounds. Light rays on inner pages, liquid on the home page. */
+.light-rays,
+.liquid {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
+}
+
+.liquid canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
 
 .light-rays canvas {
