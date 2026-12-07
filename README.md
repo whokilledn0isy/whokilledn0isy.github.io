@@ -1,1 +1,52 @@
-# whokilledn0isy.github.io
+# Personal Website
+
+This is my personal portfolio website for SITE 1101 Principles of Information Systems.
+It is a static site made with HTML, CSS and JavaScript and it is hosted on GitHub Pages.
+
+Live site https://whokilledn0isy.github.io
+
+## Pages
+
+| Page | File | What is on it |
+| --- | --- | --- |
+| Home | `index.html` | Profile photo and a short intro |
+| About | `about.html` | Background, education, skills and activities |
+| Projects | `projects.html` | Project 1, Project 2 (Hour of Code) and Project 3 (Robotics) |
+
+Every page has the same navigation bar, a GitHub icon that links to this repository, and a footer.
+
+## Folder structure
+
+```
+.
+├── index.html       Home page
+├── about.html       About page
+├── projects.html    Projects page
+├── css
+│   └── style.css    All styles for the site
+├── js
+│   └── main.js      Phone menu and footer year
+├── images           Profile photo and project images
+└── README.md
+```
+
+## How to run it locally
+
+1. Clone the repository with `git clone https://github.com/whokilledn0isy/whokilledn0isy.github.io.git`
+2. Open the folder in VS Code
+3. Open `index.html` in a browser, or use the Live Server extension
+
+## How to update the site
+
+Text marked with `[Replace this]` is a placeholder. Swap it for your own words.
+To change a photo, put a new file in `images` with the same name, for example `images/profile.jpg`.
+
+After a change, save it to GitHub with
+
+```
+git add .
+git commit -m "Describe what you changed"
+git push
+```
+
+GitHub Pages updates the live site a minute or two after the push.
