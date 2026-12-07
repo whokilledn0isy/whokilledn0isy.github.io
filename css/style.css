@@ -18,6 +18,7 @@
   --hero-ink: #e9ddff;
   --nav-bg: rgba(7, 6, 10, 0.8);
   --dot: #2a2733;
+  --logo-mark: rgba(255, 255, 255, 0.09);
   --grad-top: #07060a;
   --grad-mid: #110a22;
   --grad-end: #1e0f3d;
@@ -38,6 +39,7 @@
   --hero-ink: #2e1065;
   --nav-bg: rgba(248, 246, 252, 0.85);
   --dot: #d9d2e8;
+  --logo-mark: rgba(46, 16, 101, 0.08);
   --grad-top: #f8f6fc;
   --grad-mid: #f1eafd;
   --grad-end: #e4d8fb;
@@ -587,11 +589,15 @@ em {
   gap: 3rem;
 }
 
-/* Graffiti logo on the left of the footer */
+/* Graffiti logo in the footer. The SVG is used as a mask, so the letters
+   take one quiet color that sits just a little lighter than the page. */
 .footer-logo {
   width: min(560px, 100%);
-  height: auto;
-  opacity: 0.9;
+  aspect-ratio: 5772 / 1659;
+  background: var(--logo-mark);
+  -webkit-mask: url("../images/logo-footer.svg") no-repeat left bottom / contain;
+  mask: url("../images/logo-footer.svg") no-repeat left bottom / contain;
+  user-select: none;
 }
 
 .footer-links {
