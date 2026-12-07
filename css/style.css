@@ -640,11 +640,11 @@ em {
   gap: 3rem;
 }
 
-/* Pixel graffiti logo in the footer. It is drawn on a canvas by js/pixel-logo.js
+/* Pixel graffiti logo in the footer. js/pixel-logo.js types it out on a canvas
    in one quiet color that sits just a little lighter than the page. */
 .footer-logo {
   width: min(560px, 100%);
-  aspect-ratio: 240 / 62;
+  aspect-ratio: 248 / 62;
   image-rendering: pixelated;
   user-select: none;
 }

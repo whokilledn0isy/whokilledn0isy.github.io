@@ -1,76 +1,116 @@
 // Pixel graffiti logo in the footer.
-// When it scrolls into view it plays a pixelate effect, from big blocks to sharp pixels.
+// When it scrolls into view it types itself out from left to right with a blinking cursor,
+// like text in a terminal. The cursor keeps blinking after the logo is done.
 
 (function () {
   const canvas = document.querySelector(".footer-logo");
   if (!canvas) return;
 
   const ctx = canvas.getContext("2d");
-  const buffer = document.createElement("canvas");
-  const bctx = buffer.getContext("2d");
   const img = new Image();
   img.src = canvas.dataset.src;
 
-  // Block sizes for each frame of the effect. The last one is the sharp logo.
-  const STEPS = [24, 18, 14, 10, 8, 6, 4, 3, 2, 1];
-  const FRAME_MS = 75; // about 0.75 seconds in total
+  const CURSOR_W = 4; // cursor width in logo pixels
+  const GAP = 4; // space between the logo and the cursor
+  const TYPE_MS = 70; // time per typed piece
+  const BLINK_MS = 530;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let block = STEPS[0];
-  let played = false;
+
+  let shown = 0; // how many logo columns are visible
+  let cursorOn = true;
 
   function color() {
     return getComputedStyle(document.documentElement).getPropertyValue("--logo-mark").trim();
   }
 
+  // Split the logo into pieces that feel like letters.
+  // Empty columns are natural breaks. Long joined parts are cut into letter sized chunks.
+  function pieces() {
+    const probe = document.createElement("canvas");
+    probe.width = img.width;
+    probe.height = img.height;
+    const pctx = probe.getContext("2d");
+    pctx.drawImage(img, 0, 0);
+    const data = pctx.getImageData(0, 0, img.width, img.height).data;
+
+    const filled = [];
+    for (let x = 0; x < img.width; x++) {
+      let any = false;
+      for (let y = 0; y < img.height && !any; y++) any = data[(y * img.width + x) * 4 + 3] > 0;
+      filled.push(any);
+    }
+
+    const ends = [];
+    let x = 0;
+    while (x < img.width) {
+      while (x < img.width && !filled[x]) x++;
+      const start = x;
+      while (x < img.width && filled[x]) x++;
+      if (x > start) {
+        for (let cut = start + 14; cut < x - 6; cut += 14) ends.push(cut);
+        ends.push(x);
+      }
+    }
+    return ends;
+  }
+
   function draw() {
     const w = img.width;
     const h = img.height;
-    const sw = Math.max(1, Math.round(w / block));
-    const sh = Math.max(1, Math.round(h / block));
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Shrink the logo, then stretch it back up without smoothing to get big blocks
-    buffer.width = sw;
-    buffer.height = sh;
-    bctx.imageSmoothingEnabled = true;
-    bctx.drawImage(img, 0, 0, sw, sh);
-
-    ctx.clearRect(0, 0, w, h);
-    ctx.imageSmoothingEnabled = false;
+    // Visible part of the logo
     ctx.globalCompositeOperation = "source-over";
-    ctx.drawImage(buffer, 0, 0, sw, sh, 0, 0, w, h);
-
-    // Paint the shape in one quiet color from the theme
+    if (shown > 0) ctx.drawImage(img, 0, 0, shown, h, 0, 0, shown, h);
     ctx.globalCompositeOperation = "source-in";
     ctx.fillStyle = color();
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillRect(0, 0, canvas.width, h);
+
+    // Blinking cursor right after the last typed piece
+    ctx.globalCompositeOperation = "source-over";
+    if (cursorOn) {
+      ctx.fillStyle = color();
+      ctx.fillRect(shown + GAP, 6, CURSOR_W, h - 12);
+    }
   }
 
-  function play() {
-    played = true;
+  function blink() {
+    setInterval(() => {
+      cursorOn = !cursorOn;
+      draw();
+    }, BLINK_MS);
+  }
+
+  function type() {
+    const ends = pieces();
     let i = 0;
     const timer = setInterval(() => {
-      block = STEPS[i];
+      shown = ends[i];
+      cursorOn = true;
       draw();
       i += 1;
-      if (i === STEPS.length) clearInterval(timer);
-    }, FRAME_MS);
+      if (i === ends.length) {
+        clearInterval(timer);
+        blink();
+      }
+    }, TYPE_MS);
   }
 
   img.onload = () => {
-    canvas.width = img.width;
+    canvas.width = img.width + GAP + CURSOR_W;
     canvas.height = img.height;
 
     if (calm) {
-      block = 1;
+      shown = img.width;
       draw();
       return;
     }
 
-    draw();
+    draw(); // just the cursor at the start
     const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !played) {
+      if (entries[0].isIntersecting) {
         observer.disconnect();
-        play();
+        type();
       }
     }, { threshold: 0.4 });
     observer.observe(canvas);

@@ -34,7 +34,7 @@ The home page has a soft purple liquid background that follows your mouse. About
 │   ├── main.js        Theme switch, menu, scroll effects and clock
 │   ├── light-rays.js  WebGL light rays behind the hero on About and Projects
 │   ├── liquid.js      Liquid background on the home page
-│   ├── pixel-logo.js  Pixel footer logo with a pixelate reveal
+│   ├── pixel-logo.js  Footer logo that types itself with a blinking cursor
 │   ├── roadmap.js     Roadmap line on Projects that draws as you scroll
 │   └── blur-text.js   Letter by letter heading animation
 ├── images           Profile photo, project images and noise texture
