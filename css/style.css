@@ -282,7 +282,8 @@ em {
 }
 
 .hero-small {
-  min-height: 70vh;
+  min-height: 48vh;
+  padding-bottom: 2rem;
 }
 
 /* WebGL backgrounds. Light rays on inner pages, liquid on the home page. */
