@@ -139,12 +139,51 @@ em {
 }
 
 .nav-logo {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   color: var(--ink);
   text-decoration: none;
+}
+
+.logo-text {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+/* Square slot for the logo image. Swap it for an img later. */
+.logo-slot {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px dashed var(--accent-text);
+  background: var(--faint);
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+  transform-origin: bottom center;
+}
+
+/* Playful hop when the mouse is over the logo */
+.nav-logo:hover .logo-slot {
+  animation: logo-hop 0.7s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes logo-hop {
+  0%   { transform: translateY(0) scale(1, 1); }
+  15%  { transform: translateY(0) scale(1.15, 0.85); }
+  45%  { transform: translateY(-12px) scale(0.92, 1.1) rotate(-6deg); }
+  70%  { transform: translateY(0) scale(1.1, 0.9); }
+  85%  { transform: translateY(-3px) scale(0.98, 1.02) rotate(2deg); }
+  100% { transform: translateY(0) scale(1, 1); }
 }
 
 .nav-links {
