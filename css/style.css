@@ -18,6 +18,9 @@
   --hero-ink: #e9ddff;
   --nav-bg: rgba(7, 6, 10, 0.8);
   --dot: #2a2733;
+  --grad-top: #07060a;
+  --grad-mid: #110a22;
+  --grad-end: #1e0f3d;
 }
 
 /* Light theme uses a lighter purple */
@@ -35,6 +38,9 @@
   --hero-ink: #2e1065;
   --nav-bg: rgba(248, 246, 252, 0.85);
   --dot: #d9d2e8;
+  --grad-top: #f8f6fc;
+  --grad-mid: #f1eafd;
+  --grad-end: #e4d8fb;
 }
 
 /* ---------- Base ---------- */
@@ -52,7 +58,8 @@ html {
 body {
   font-family: "Inter", system-ui, sans-serif;
   font-weight: 400;
-  background: var(--bg);
+  min-height: 100vh;
+  background: var(--bg) linear-gradient(180deg, var(--grad-top) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
   color: var(--ink);
   line-height: 1.65;
   overflow-x: hidden;
@@ -306,14 +313,6 @@ em {
   right: -8%;
   opacity: 0.7;
   animation: float-right 14s ease-in-out infinite;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 55%, var(--bg));
-  pointer-events: none;
 }
 
 @keyframes float-left {
