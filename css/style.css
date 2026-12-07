@@ -585,25 +585,11 @@ em {
   gap: 3rem;
 }
 
-/* Big logo on the left of the footer */
+/* Graffiti logo on the left of the footer */
 .footer-logo {
-  width: min(520px, 100%);
-  height: 160px;
-  object-fit: contain;
-  object-position: left bottom;
-}
-
-/* Empty slot until the logo image is added */
-.footer-logo-slot {
-  border: 1px dashed var(--line);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  width: min(560px, 100%);
+  height: auto;
+  opacity: 0.9;
 }
 
 .footer-links {
