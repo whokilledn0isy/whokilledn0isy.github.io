@@ -108,8 +108,7 @@ em {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
+  opacity: 0.035;
   background-image: url("../images/noise.svg");
 }
 
@@ -327,12 +326,13 @@ em {
 }
 
 /* Soft purple light floating in the background */
+/* A radial gradient looks the same as a blurred circle but costs much less to draw */
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  background: var(--glow);
+  background: radial-gradient(circle, var(--glow) 0%, transparent 68%);
   pointer-events: none;
+  will-change: transform;
 }
 
 .orb-left {
@@ -716,6 +716,22 @@ em {
   .footer-links { align-items: flex-start; }
 
   .section { padding: 5rem 0; }
+
+  /* Lighter effects on phones so scrolling stays smooth */
+  .noise { display: none; }
+  .orb { animation: none; }
+
+  .site-header.scrolled,
+  .nav-links {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .site-header.scrolled,
+  [data-theme="dark"] .nav-links { background: rgba(7, 6, 10, 0.96); }
+
+  [data-theme="light"] .site-header.scrolled,
+  [data-theme="light"] .nav-links { background: rgba(248, 246, 252, 0.97); }
 }
 
 /* Turn off motion for people who ask for it */
