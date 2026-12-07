@@ -58,7 +58,8 @@ html {
 }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
+  /* Light pixel font for regular text. Headings keep Playfair. */
+  font-family: "Pixelify Sans", "Inter", system-ui, sans-serif;
   font-weight: 400;
   min-height: 100vh;
   background: var(--bg) linear-gradient(180deg, var(--grad-top) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
