@@ -164,39 +164,30 @@ em {
   text-decoration: none;
 }
 
-/* Pixel mascot logo */
+/* Pixel mascot logo. The light outline is part of the image, so no CSS filters are
+   needed. Filters made Safari draw a light box and thin lines around it while it moved. */
 .logo-img {
   height: 48px;
   width: auto;
   flex-shrink: 0;
   image-rendering: pixelated;
-  transform-origin: bottom center;
-  /* 1px light outline around the mascot, plus a soft glow on the dark theme */
-  filter: drop-shadow(1px 0 0 #f3f0f8) drop-shadow(-1px 0 0 #f3f0f8)
-          drop-shadow(0 1px 0 #f3f0f8) drop-shadow(0 -1px 0 #f3f0f8)
-          drop-shadow(0 0 6px rgba(177, 151, 252, 0.45));
 }
 
-[data-theme="light"] .logo-img {
-  filter: drop-shadow(1px 0 0 #ffffff) drop-shadow(-1px 0 0 #ffffff)
-          drop-shadow(0 1px 0 #ffffff) drop-shadow(0 -1px 0 #ffffff);
-}
-
-/* Pixel hop. Every frame snaps to whole 4px steps, like an old game sprite. */
+/* Pixel hop. Only whole 4px moves, no scaling, so the sprite stays crisp. */
 .nav-logo:hover .logo-img {
-  animation: pixel-hop 0.56s steps(1, end) 1;
+  animation: pixel-hop 0.48s steps(1, end) 1;
 }
 
 @keyframes pixel-hop {
-  0%     { transform: translateY(0) scale(1, 1); }
-  12.5%  { transform: translateY(0) scale(1.12, 0.88); }
-  25%    { transform: translateY(-8px) scale(0.94, 1.08); }
-  37.5%  { transform: translateY(-16px) scale(1, 1); }
-  50%    { transform: translateY(-20px) scale(1, 1); }
-  62.5%  { transform: translateY(-16px) scale(1, 1); }
-  75%    { transform: translateY(-8px) scale(0.96, 1.04); }
-  87.5%  { transform: translateY(0) scale(1.12, 0.88); }
-  100%   { transform: translateY(0) scale(1, 1); }
+  0%     { transform: translateY(0); }
+  12.5%  { transform: translateY(-4px); }
+  25%    { transform: translateY(-12px); }
+  37.5%  { transform: translateY(-16px); }
+  50%    { transform: translateY(-20px); }
+  62.5%  { transform: translateY(-16px); }
+  75%    { transform: translateY(-8px); }
+  87.5%  { transform: translateY(0); }
+  100%   { transform: translateY(0); }
 }
 
 .nav-links {
