@@ -278,7 +278,8 @@ em {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  /* Clip the glow at the sides only, so it fades softly into the next section */
+  overflow-x: clip;
   padding: 8rem 0 5rem;
   text-align: center;
 }
