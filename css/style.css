@@ -591,14 +591,25 @@ em {
   gap: 3rem;
 }
 
-.footer-word {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 700;
-  font-size: clamp(3.5rem, 12vw, 10rem);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: var(--faint);
-  user-select: none;
+/* Big logo on the left of the footer */
+.footer-logo {
+  width: min(520px, 100%);
+  height: 160px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+/* Empty slot until the logo image is added */
+.footer-logo-slot {
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .footer-links {
