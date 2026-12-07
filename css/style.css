@@ -19,6 +19,8 @@
   --nav-bg: rgba(7, 6, 10, 0.8);
   --dot: #2a2733;
   --logo-mark: rgba(255, 255, 255, 0.09);
+  --plate: #35215f;
+  --plate-shadow: 0 18px 40px rgba(4, 2, 12, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.5);
   --grad-top: #07060a;
   --grad-mid: #110a22;
   --grad-end: #1e0f3d;
@@ -40,6 +42,8 @@
   --nav-bg: rgba(248, 246, 252, 0.85);
   --dot: #d9d2e8;
   --logo-mark: rgba(46, 16, 101, 0.08);
+  --plate: #3d2770;
+  --plate-shadow: 0 18px 40px rgba(30, 15, 60, 0.28), 0 0 0 1px rgba(20, 8, 45, 0.35);
   --grad-top: #f8f6fc;
   --grad-mid: #f1eafd;
   --grad-end: #e4d8fb;
@@ -485,17 +489,20 @@ em {
 
 .card:hover {
   border-color: var(--accent-text);
-  box-shadow: 0 20px 50px var(--glow);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
 }
 
+/* Purple plate. Muted, darker purple with a soft dark shadow instead of a neon glow. */
 .card-accent {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--plate);
+  border-color: transparent;
   color: var(--on-accent);
+  box-shadow: var(--plate-shadow);
 }
 
 .card-accent:hover {
-  border-color: var(--accent);
+  border-color: transparent;
+  box-shadow: var(--plate-shadow), 0 24px 50px rgba(0, 0, 0, 0.3);
 }
 
 .card-top {
@@ -846,9 +853,9 @@ em {
 .roadmap-item.right .roadmap-dot { left: -69px; }
 
 .roadmap-dot.reached {
-  background: var(--accent);
+  background: var(--plate);
   border-color: var(--accent-text);
-  box-shadow: 0 0 16px var(--glow);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 760px) {
