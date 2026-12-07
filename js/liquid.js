@@ -1,7 +1,8 @@
 // Liquid background for the home page hero.
 // A small fluid simulation in plain WebGL 2, based on the idea of a React LiquidEther component.
 // The mouse pushes the liquid. When you stop moving, a slow automatic cursor keeps it alive.
-// It runs at low resolution, pauses when hidden, and stays off for people who turn off motion.
+// It runs at low resolution, sleeps after 10 seconds without the mouse, pauses when hidden,
+// and stays off for people who turn off motion.
 
 (function () {
   const container = document.querySelector(".liquid");
@@ -21,11 +22,13 @@
     cursorSize: 0.06, // radius as a share of the hero height
     autoSpeed: 0.45,
     idleDelay: 2500, // ms without mouse movement before the auto cursor starts
+    sleepAfter: 10000, // ms without mouse movement before the liquid settles and stops
+    fadeTime: 3000, // ms the liquid gets to calm down before drawing stops
   };
 
   // Colors from the site palette, from slow to fast liquid
   const THEMES = {
-    dark: { colors: [[0.23, 0.07, 0.55], [0.49, 0.23, 0.93], [0.77, 0.71, 0.99]], strength: 0.75 },
+    dark: { colors: [[0.23, 0.07, 0.55], [0.49, 0.23, 0.93], [0.77, 0.71, 0.99]], strength: 0.6 },
     light: { colors: [[0.55, 0.36, 0.96], [0.43, 0.16, 0.85], [0.36, 0.13, 0.71]], strength: 0.35 },
   };
 
@@ -114,6 +117,9 @@
         float speed = clamp(length(texture(velocity, uv).xy) / 90.0, 0.0, 1.0);
         vec3 color = speed < 0.5 ? mix(c0, c1, speed * 2.0) : mix(c1, c2, speed * 2.0 - 1.0);
         float a = smoothstep(0.0, 1.0, speed) * strength;
+        // Keep it calmer in the middle, where the name and text sit
+        float fromText = length((uv - vec2(0.5, 0.5)) * vec2(1.0, 1.6));
+        a *= mix(0.3, 1.0, smoothstep(0.12, 0.45, fromText));
         outColor = vec4(color * a, a);
       }`,
   };
@@ -206,7 +212,8 @@
 
   // ---------- Mouse and auto cursor ----------
 
-  const pointer = { x: 0.5, y: 0.5, lastMove: -Infinity };
+  // Start with the auto cursor, as if the mouse just stopped
+  const pointer = { x: 0.5, y: 0.5, lastMove: performance.now() - SETTINGS.idleDelay };
   const auto = { x: 0.5, y: 0.5, tx: 0.3, ty: 0.6 };
 
   window.addEventListener("pointermove", (e) => {
@@ -214,10 +221,13 @@
     pointer.x = (e.clientX - r.left) / r.width;
     pointer.y = 1 - (e.clientY - r.top) / r.height;
     pointer.lastMove = performance.now();
+    start(); // wake up if the liquid was asleep
   });
 
   function cursor(now, dt) {
-    if (now - pointer.lastMove < SETTINGS.idleDelay) {
+    const idle = now - pointer.lastMove;
+    if (idle > SETTINGS.sleepAfter) return null; // no more pushing, let it settle
+    if (idle < SETTINGS.idleDelay) {
       auto.x = pointer.x;
       auto.y = pointer.y;
       return pointer;
@@ -258,7 +268,13 @@
     const dt = Math.min((now - last) / 1000, 1 / 30);
     last = now;
 
-    const c = cursor(now, dt);
+    // After a long pause, stop drawing to save battery. Moving the mouse starts it again.
+    if (now - pointer.lastMove > SETTINGS.sleepAfter + SETTINGS.fadeTime) {
+      frame = null;
+      return;
+    }
+
+    const c = cursor(now, dt) || prev;
     const fx = (c.x - prev.x) * simW * SETTINGS.mouseForce;
     const fy = (c.y - prev.y) * simH * SETTINGS.mouseForce;
     prev = { x: c.x, y: c.y };
@@ -315,6 +331,7 @@
   function start() {
     if (frame || !onScreen || document.hidden) return;
     last = performance.now();
+    prev = { x: pointer.x, y: pointer.y }; // no jump when it wakes up
     frame = requestAnimationFrame(step);
   }
 
