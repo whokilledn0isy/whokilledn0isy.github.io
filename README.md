@@ -13,7 +13,13 @@ Live site https://whokilledn0isy.github.io
 | About | `about.html` | Background, education, skills and activities |
 | Projects | `projects.html` | Project 1, Project 2 (Hour of Code) and Project 3 (Robotics) |
 
-Every page has the same navigation bar, a GitHub icon that links to this repository, and a footer.
+Every page has the same navigation bar, a GitHub icon that links to this repository, a dark and light theme switch, and a footer.
+
+## Design
+
+The site uses a dark look with a deep purple accent. The light theme uses a lighter shade of the same purple.
+Your choice of theme is saved in the browser with `localStorage`, so it stays the same on every page and the next visit.
+Blocks fade in as you scroll, the cards move a little with the page, and the home page shows your local time.
 
 ## Folder structure
 
@@ -25,8 +31,8 @@ Every page has the same navigation bar, a GitHub icon that links to this reposit
 ├── css
 │   └── style.css    All styles for the site
 ├── js
-│   └── main.js      Phone menu and footer year
-├── images           Profile photo and project images
+│   └── main.js      Theme switch, menu, scroll effects and clock
+├── images           Profile photo, project images and noise texture
 └── README.md
 ```
 
