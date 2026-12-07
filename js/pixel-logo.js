@@ -1,6 +1,7 @@
 // Pixel graffiti logo in the footer.
 // When it scrolls into view it types itself out from left to right with a blinking cursor,
-// like text in a terminal. The cursor keeps blinking after the logo is done.
+// like text in a terminal. Then the footer links and the copyright line type out one by one.
+// Only the last line keeps a blinking cursor, so nothing flickers in several places.
 
 (function () {
   const canvas = document.querySelector(".footer-logo");
@@ -18,6 +19,38 @@
 
   let shown = 0; // how many logo columns are visible
   let cursorOn = true;
+
+  // Footer lines that type out after the logo. Their text is saved and cleared until then.
+  const lines = Array.from(document.querySelectorAll(".footer-links a, .footer-links small")).map((el) => {
+    const text = el.textContent.replace(/\s+/g, " ").trim();
+    el.setAttribute("aria-label", text);
+    if (!calm) el.textContent = "";
+    return { el, text };
+  });
+
+  function typeLines() {
+    const cursor = document.createElement("span");
+    cursor.className = "type-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    let line = 0;
+    let char = 0;
+
+    const timer = setInterval(() => {
+      const current = lines[line];
+      char += 1;
+      current.el.textContent = current.text.slice(0, char);
+      current.el.appendChild(cursor);
+
+      if (char >= current.text.length) {
+        line += 1;
+        char = 0;
+        if (line === lines.length) {
+          clearInterval(timer);
+          cursor.classList.add("blink"); // keeps blinking on the last line
+        }
+      }
+    }, 28);
+  }
 
   function color() {
     return getComputedStyle(document.documentElement).getPropertyValue("--logo-mark").trim();
@@ -91,7 +124,11 @@
       i += 1;
       if (i === ends.length) {
         clearInterval(timer);
-        blink();
+        // Hand the cursor over to the footer lines
+        cursorOn = false;
+        draw();
+        if (lines.length) typeLines();
+        else blink();
       }
     }, TYPE_MS);
   }
