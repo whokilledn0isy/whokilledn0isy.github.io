@@ -36,7 +36,8 @@ The home page has a soft purple liquid background that follows your mouse. About
 │   ├── liquid.js      Liquid background on the home page
 │   ├── pixel-logo.js  Footer logo that types itself with a blinking cursor
 │   ├── roadmap.js     Roadmap line on Projects that draws as you scroll
-│   └── blur-text.js   Letter by letter heading animation
+│   ├── blur-text.js   Letter by letter heading animation
+│   └── pixel-text.js  Pixelate reveal for text under headings
 ├── images           Profile photo, project images and noise texture
 └── README.md
 ```
