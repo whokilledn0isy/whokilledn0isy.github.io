@@ -155,15 +155,6 @@ em {
   text-decoration: none;
 }
 
-.logo-text {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 700;
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
-  /* Playfair draws 0 like a small o by default. Lining numbers keep the zero readable. */
-  font-variant-numeric: lining-nums;
-}
-
 /* Pixel mascot logo */
 .logo-img {
   height: 48px;
@@ -610,14 +601,12 @@ em {
   gap: 3rem;
 }
 
-/* Graffiti logo in the footer. The SVG is used as a mask, so the letters
-   take one quiet color that sits just a little lighter than the page. */
+/* Pixel graffiti logo in the footer. It is drawn on a canvas by js/pixel-logo.js
+   in one quiet color that sits just a little lighter than the page. */
 .footer-logo {
   width: min(560px, 100%);
-  aspect-ratio: 5772 / 1659;
-  background: var(--logo-mark);
-  -webkit-mask: url("../images/logo-footer.svg") no-repeat left bottom / contain;
-  mask: url("../images/logo-footer.svg") no-repeat left bottom / contain;
+  aspect-ratio: 240 / 62;
+  image-rendering: pixelated;
   user-select: none;
 }
 
