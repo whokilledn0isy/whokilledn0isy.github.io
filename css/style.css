@@ -113,6 +113,16 @@ em {
   background-image: url("../images/noise.svg");
 }
 
+/* Pixel font for small labels, to match the pixel mascot and footer logo */
+.card-num,
+.eyebrow,
+.hero-meta,
+.footer-links small {
+  font-family: "Silkscreen", ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
 /* Text the owner still needs to replace */
 .placeholder {
   outline: 1px dashed var(--accent-text);
