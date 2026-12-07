@@ -178,21 +178,29 @@ em {
   image-rendering: pixelated;
 }
 
-/* Pixel hop. Only whole 4px moves, no scaling, so the sprite stays crisp. */
+/* Pixel hop with squash and stretch, frame by frame like a game sprite.
+   steps() jumps between frames with no in between, and pixelated scaling keeps edges sharp.
+   Frames: squat, stretch on take off, rise, float, fall, squash on landing, bounce back. */
+.logo-img {
+  transform-origin: 50% 100%;
+}
+
 .nav-logo:hover .logo-img {
-  animation: pixel-hop 0.48s steps(1, end) 1;
+  animation: pixel-hop 0.8s steps(1, end) 1;
 }
 
 @keyframes pixel-hop {
-  0%     { transform: translateY(0); }
-  12.5%  { transform: translateY(-4px); }
-  25%    { transform: translateY(-12px); }
-  37.5%  { transform: translateY(-16px); }
-  50%    { transform: translateY(-20px); }
-  62.5%  { transform: translateY(-16px); }
-  75%    { transform: translateY(-8px); }
-  87.5%  { transform: translateY(0); }
-  100%   { transform: translateY(0); }
+  0%   { transform: translateY(0) scale(1, 1); }
+  10%  { transform: translateY(0) scale(1.14, 0.83); }
+  20%  { transform: translateY(-4px) scale(0.86, 1.17); }
+  30%  { transform: translateY(-12px) scale(0.91, 1.08); }
+  40%  { transform: translateY(-20px) scale(1, 1); }
+  50%  { transform: translateY(-22px) scale(1.06, 0.96); }
+  60%  { transform: translateY(-18px) scale(0.94, 1.06); }
+  70%  { transform: translateY(-8px) scale(0.89, 1.12); }
+  80%  { transform: translateY(0) scale(1.2, 0.79); }
+  90%  { transform: translateY(0) scale(0.94, 1.06); }
+  100% { transform: translateY(0) scale(1, 1); }
 }
 
 .nav-links {
