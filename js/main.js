@@ -15,3 +15,15 @@ if (toggle && links) {
 document.querySelectorAll(".year").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
+
+// Switch between dark and light theme and remember the choice
+const themeButton = document.querySelector(".theme-toggle");
+
+if (themeButton) {
+  themeButton.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+}
