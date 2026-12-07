@@ -1,15 +1,28 @@
 /* Main stylesheet for the whole site */
 
 :root {
-  --bg: #f6f4ef;
+  --bg: #f7f5fa;
   --surface: #ffffff;
-  --ink: #1d1d1f;
-  --muted: #5f5f66;
-  --accent: #2f5d50;
-  --accent-soft: #e3ece8;
-  --border: #e2ded5;
+  --ink: #1c1a22;
+  --muted: #5e5a68;
+  --accent: #6d28d9;
+  --accent-soft: #ede5fb;
+  --border: #e4dfec;
+  --shadow: rgba(40, 20, 80, 0.08);
   --radius: 14px;
   --max-width: 1040px;
+}
+
+/* Dark theme colors */
+[data-theme="dark"] {
+  --bg: #121016;
+  --surface: #1b1822;
+  --ink: #ece9f1;
+  --muted: #a39eae;
+  --accent: #8b5cf6;
+  --accent-soft: #2a2140;
+  --border: #2c2836;
+  --shadow: rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -23,6 +36,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
+  transition: background 0.3s, color 0.3s;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -160,7 +174,7 @@ h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
   object-fit: cover;
   border-radius: 50%;
   border: 6px solid var(--surface);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px var(--shadow);
 }
 
 .eyebrow {
@@ -222,7 +236,7 @@ h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
 
 .project-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 12px 28px var(--shadow);
 }
 
 .project-card img {
