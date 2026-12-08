@@ -93,7 +93,7 @@
 
   // ---------- DOM ----------
 
-  let overlay, win, canvas, ctx, sprite, runSheet;
+  let overlay, win, help, canvas, ctx, sprite, runSheet;
   const keys = { left: false, right: false, jump: false };
   let jumpPressed = false; // true for the frame the jump starts
   let running = false;
@@ -129,15 +129,36 @@
           </div>
         </div>
         <div class="xp-status">
-          <span class="xp-status-text">Arrows or A and D to run. Space to jump. Esc to close.</span>
           <span class="xp-status-gems">0 gems</span>
+        </div>
+        <div class="xp-dialog" role="dialog" aria-modal="true" aria-labelledby="xp-help-title" hidden>
+          <div class="xp-titlebar">
+            <span class="xp-title" id="xp-help-title">Help</span>
+            <div class="xp-buttons">
+              <button class="xp-btn xp-close" data-help-close aria-label="Close help"></button>
+            </div>
+          </div>
+          <div class="xp-dialog-body">
+            <p class="xp-help-goal">Grab the gems, jump on the glitches and reach the beacon at the end of the level. You have 3 lives.</p>
+            <dl class="xp-keys">
+              <dt>Run</dt><dd data-keys="Arrow keys or A and D" data-touch="Left and right buttons"></dd>
+              <dt>Jump</dt><dd data-keys="Space, W or Up. Hold for a higher jump" data-touch="Jump button. Hold for a higher jump"></dd>
+              <dt>Start again</dt><dd data-keys="New game in the menu" data-touch="New game in the menu"></dd>
+              <dt>Close</dt><dd data-keys="Esc or the red button" data-touch="The red button"></dd>
+            </dl>
+          </div>
+          <div class="xp-dialog-actions">
+            <button class="xp-push" data-help-close>OK</button>
+          </div>
         </div>
       </div>`;
     document.body.appendChild(overlay);
     win = overlay.querySelector(".xp-window");
-    if (window.matchMedia("(pointer: coarse)").matches) {
-      overlay.querySelector(".xp-status-text").textContent = "Arrows to run. Jump button to jump.";
-    }
+    help = overlay.querySelector(".xp-dialog");
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    help.querySelectorAll("dd").forEach((dd) => {
+      dd.textContent = touch ? dd.dataset.touch : dd.dataset.keys;
+    });
 
     // Light rays behind the window, the same ones as on the About page
     const rays = overlay.querySelector(".game-rays");
@@ -159,7 +180,7 @@
     runSheet = new Image();
     runSheet.src = "images/mascot-run.png?v=1"; // the same mascot with legs, frame by frame
 
-    overlay.querySelector(".xp-close").addEventListener("click", closeGame);
+    overlay.querySelector(".xp-buttons .xp-close").addEventListener("click", closeGame);
     overlay.querySelector(".xp-min").addEventListener("click", minimizeGame);
     overlay.querySelector(".xp-max").addEventListener("click", () => win.classList.toggle("max"));
     overlay.querySelector(".xp-titlebar").addEventListener("dblclick", () => win.classList.toggle("max"));
@@ -168,14 +189,11 @@
       state = "play";
       e.currentTarget.blur();
     });
-    overlay.querySelector('[data-action="help"]').addEventListener("click", (e) => {
-      const status = overlay.querySelector(".xp-status-text");
-      const touch = window.matchMedia("(pointer: coarse)").matches;
-      status.textContent = touch
-        ? "Use the arrows to run and the jump button to jump. Jump on glitches, grab gems, reach the beacon."
-        : "Arrows or A and D to run. Space, W or Up to jump. Jump on glitches, grab gems, reach the beacon.";
-      e.currentTarget.blur();
+    overlay.querySelector('[data-action="help"]').addEventListener("click", () => {
+      if (help.hidden) openHelp();
+      else closeHelp();
     });
+    help.querySelectorAll("[data-help-close]").forEach((b) => b.addEventListener("click", closeHelp));
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) closeGame();
     });
@@ -212,7 +230,26 @@
     ArrowUp: "jump", KeyW: "jump", Space: "jump",
   };
 
+  // Help window. The game waits while it is open.
+  function openHelp() {
+    help.hidden = false;
+    keys.left = keys.right = keys.jump = false;
+    help.querySelector(".xp-push").focus();
+  }
+
+  function closeHelp() {
+    help.hidden = true;
+    canvas.focus();
+  }
+
   function onKeyDown(e) {
+    if (help && !help.hidden) {
+      if (e.code === "Escape" || e.code === "Enter") {
+        e.preventDefault();
+        closeHelp();
+      }
+      return;
+    }
     if (e.code === "Escape") {
       closeGame();
       return;
@@ -395,6 +432,7 @@
     cancelAnimationFrame(frameId);
     overlay.classList.remove("open");
     win.classList.remove("min", "max");
+    help.hidden = true;
     document.body.classList.remove("game-open");
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
@@ -867,6 +905,7 @@
     if (!running) return;
     acc += Math.min(now - last, 100);
     last = now;
+    if (help && !help.hidden) acc = 0; // paused while help is open
     while (acc >= STEP) {
       update();
       updateParticles();
