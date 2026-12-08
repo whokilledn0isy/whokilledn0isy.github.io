@@ -1,6 +1,6 @@
 // Secret mini game "N0isy run". Click the mascot logo 5 times to open it.
 // The whole site pixelates, then the game opens in a retro desktop window
-// with light rays behind it.
+// with a moving purple gradient behind it.
 // A small pixel platformer starring the mascot: run, jump, collect gems,
 // stomp the glitch blobs and reach the beacon at the end of the level.
 // Arrow keys or A and D to move, Space, W or Up to jump, Esc to close.
@@ -25,7 +25,7 @@
     clicks += 1;
     clearTimeout(clickTimer);
     // From the second quick click, get the game ready in the background, so the
-    // window and its light rays do not make the intro stutter later
+    // window and its background do not make the intro stutter later
     if (clicks === 2) setTimeout(safePrepare, 0);
     // Each quick click after the first makes the mascot a bit more pixelated, a hint
     // that something is about to happen
@@ -103,7 +103,7 @@
     overlay = document.createElement("div");
     overlay.className = "game-overlay";
     overlay.innerHTML = `
-      <div class="game-rays" aria-hidden="true"></div>
+      <div class="game-backdrop" aria-hidden="true"></div>
       <div class="xp-window" role="dialog" aria-modal="true" aria-label="N0isy run, a secret mini game">
         <div class="xp-titlebar">
           <img class="xp-icon" src="images/mascot-sprite.png" alt="">
@@ -160,14 +160,17 @@
       dd.textContent = touch ? dd.dataset.touch : dd.dataset.keys;
     });
 
-    // Light rays behind the window, the same ones as on the About page
-    const rays = overlay.querySelector(".game-rays");
-    const addRays = () => window.createLightRays && window.createLightRays(rays, { intensity: 0.8, theme: "dark" });
-    if (window.createLightRays) addRays();
+    // The moving purple gradient behind the window, the same one as on the About page
+    const backdrop = overlay.querySelector(".game-backdrop");
+    const addBackdrop = () => window.createVelaris && window.createVelaris(backdrop, {
+      theme: "dark",
+      colors: ["#5b21b6", "#7c3aed", "#3b1a7a", "#0b0716"], // a bit brighter than the page, so the window stands out
+    });
+    if (window.createVelaris) addBackdrop();
     else {
       const script = document.createElement("script");
-      script.src = "js/light-rays.js?v=3";
-      script.onload = addRays;
+      script.src = "js/velaris.js?v=2";
+      script.onload = addBackdrop;
       document.head.appendChild(script);
     }
 

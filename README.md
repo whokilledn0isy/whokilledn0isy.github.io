@@ -19,7 +19,7 @@ Every page has the same navigation bar, a GitHub icon that links to this reposit
 
 The site uses a dark look with a deep purple accent. The light theme uses a lighter shade of the same purple.
 Your choice of theme is saved in the browser with `localStorage`, so it stays the same on every page and the next visit.
-The home page has a soft purple liquid background that follows your mouse. About and Projects have light rays instead. On Projects a roadmap line connects the projects and draws itself as you scroll. Headings appear letter by letter with a blur. Blocks fade in as you scroll, the cards move a little with the page, and the home page shows your local time.
+The home page has a soft purple liquid background that follows your mouse. About and Projects have a slow moving purple gradient instead. On Projects a roadmap line connects the projects and draws itself as you scroll. Headings appear letter by letter with a blur. Blocks fade in as you scroll, the cards move a little with the page, and the home page shows your local time.
 
 ## Folder structure
 
@@ -32,7 +32,7 @@ The home page has a soft purple liquid background that follows your mouse. About
 │   └── style.css    All styles for the site
 ├── js
 │   ├── main.js        Theme switch, menu, scroll effects and clock
-│   ├── light-rays.js  WebGL light rays behind the hero on About and Projects
+│   ├── velaris.js     WebGL moving gradient behind the hero on About and Projects
 │   ├── liquid.js      Liquid background on the home page
 │   ├── pixel-logo.js  Footer logo that types itself with a blinking cursor
 │   ├── roadmap.js     Roadmap line on Projects that draws as you scroll
@@ -67,6 +67,6 @@ GitHub Pages updates the live site a minute or two after the push.
 ## Secret
 
 Click the mascot in the top left corner 5 times quickly. The whole site turns into big pixels,
-then N0isy run opens in an old style desktop window with light rays behind it.
+then N0isy run opens in an old style desktop window with the moving purple gradient behind it.
 Run with the arrow keys or A and D, jump with Space, W or Up, and close it with Esc.
 On a phone there are touch buttons under the game.
