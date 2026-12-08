@@ -1307,3 +1307,10 @@ body.game-open {
   opacity: 0.01;
   pointer-events: none;
 }
+
+/* Link to the project video under the card text */
+.card-video {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.7rem;
+}
