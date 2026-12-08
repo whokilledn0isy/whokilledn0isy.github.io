@@ -11,7 +11,7 @@ Live site https://whokilledn0isy.github.io
 | --- | --- | --- |
 | Home | `index.html` | Profile photo and a short intro |
 | About | `about.html` | Background, education, skills and activities |
-| Projects | `projects.html` | Two courses. Principles of Information Systems with Project 1, Hour of Code and Robotics, and Public Speaking |
+| Projects | `projects.html` | Two courses. Principles of Information Systems with Logic Gates, Hour of AI, Robotics and this website, and Public Speaking |
 
 Every page has the same navigation bar, a GitHub icon that links to this repository, a dark and light theme switch, and a footer.
 
