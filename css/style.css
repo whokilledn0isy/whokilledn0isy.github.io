@@ -32,6 +32,9 @@
   --glass-sheen: rgba(255, 255, 255, 0.12);
   --glass-shadow: 0 20px 50px rgba(5, 2, 15, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --glass-solid: rgba(22, 16, 38, 0.92);
+  --glass-bar: rgba(14, 8, 30, 0.7); /* header, a bit more solid than cards */
+  --glass-menu: rgba(14, 8, 30, 0.62);
+  --glass-active: rgba(255, 255, 255, 0.1);
 }
 
 /* Light theme uses a lighter purple */
@@ -63,6 +66,9 @@
   --glass-sheen: rgba(255, 255, 255, 0.55);
   --glass-shadow: 0 20px 50px rgba(60, 30, 120, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --glass-solid: rgba(255, 255, 255, 0.94);
+  --glass-bar: rgba(250, 247, 255, 0.68);
+  --glass-menu: rgba(250, 247, 255, 0.6);
+  --glass-active: rgba(91, 33, 182, 0.1);
 }
 
 /* ---------- Base ---------- */
@@ -733,19 +739,24 @@ em {
 @media (max-width: 760px) {
   .nav-toggle { display: flex; }
 
+  /* The phone menu floats under the header as a glass panel */
   .nav-links {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    top: calc(100% + 0.5rem);
+    left: 1rem;
+    right: 1rem;
     flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.5rem;
-    background: var(--nav-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--faint);
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 24px;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.8rem 1rem;
+    text-align: center;
   }
 
   .nav-links.open { display: flex; }
@@ -766,17 +777,6 @@ em {
   .noise { display: none; }
   .orb { animation: none; }
 
-  .site-header.scrolled,
-  .nav-links {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  [data-theme="dark"] .site-header.scrolled,
-  [data-theme="dark"] .nav-links { background: rgba(7, 6, 10, 0.96); }
-
-  [data-theme="light"] .site-header.scrolled,
-  [data-theme="light"] .nav-links { background: rgba(248, 246, 252, 0.97); }
 }
 
 /* Turn off motion for people who ask for it */
@@ -1505,5 +1505,81 @@ body.game-open {
 
   .card-accent {
     background: var(--plate);
+  }
+}
+
+
+/* ---------- Glass navigation ---------- */
+/* Links sit in a glass capsule, the current page gets its own small glass pill */
+
+.nav-links {
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  transition: color 0.3s, background 0.3s;
+}
+
+.nav-links a.active {
+  background: var(--glass-active);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 var(--glass-sheen);
+}
+
+.nav-links a:hover {
+  background: var(--glass);
+}
+
+/* Header turns into glass when you scroll or open the phone menu.
+   The glass sits on a layer behind the header, not on the header itself,
+   so the phone menu inside it can blur the page too. */
+.site-header.scrolled,
+.site-header:has(.nav-links.open) {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: var(--glass-bar);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow: 0 10px 30px rgba(10, 4, 30, 0.18);
+  -webkit-backdrop-filter: blur(28px) saturate(120%);
+  backdrop-filter: blur(28px) saturate(120%);
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.site-header.scrolled::before,
+.site-header:has(.nav-links.open)::before {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .nav-links {
+    border-radius: 24px;
+    background: var(--glass-menu);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-links,
+  .site-header::before {
+    background: var(--glass-solid);
   }
 }
