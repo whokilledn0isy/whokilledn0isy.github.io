@@ -20,6 +20,9 @@
     e.preventDefault();
     clicks += 1;
     clearTimeout(clickTimer);
+    // From the second quick click, get the game ready in the background, so the
+    // window and its light rays do not make the intro stutter later
+    if (clicks === 2) setTimeout(prepare, 0);
     if (clicks >= 5) {
       clicks = 0;
       playIntro();
@@ -292,6 +295,11 @@
     return parts;
   }
 
+  function prepare() {
+    if (!overlay) buildOverlay();
+    addPixelFilters();
+  }
+
   async function playIntro() {
     if (introBusy || running) return;
     if (calm) {
@@ -299,7 +307,7 @@
       return;
     }
     introBusy = true;
-    addPixelFilters();
+    prepare();
     const parts = visibleParts();
     document.body.classList.add("game-intro");
     for (const n of PIXEL_SIZES) {
