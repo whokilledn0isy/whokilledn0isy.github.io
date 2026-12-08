@@ -1290,3 +1290,9 @@ body.game-open {
 .game-canvas:focus {
   outline: 1px solid #aca899;
 }
+
+/* Drawn once before the intro to warm up, never seen */
+.game-overlay.warm {
+  opacity: 0.01;
+  pointer-events: none;
+}

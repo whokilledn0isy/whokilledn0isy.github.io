@@ -13,6 +13,8 @@
   // ---------- Opening it with 5 clicks ----------
   // One click still goes home. Quick clicks in a row count toward the secret.
 
+  const logoImg = logo.querySelector("img") || logo;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let clicks = 0;
   let clickTimer = null;
 
@@ -23,6 +25,12 @@
     // From the second quick click, get the game ready in the background, so the
     // window and its light rays do not make the intro stutter later
     if (clicks === 2) setTimeout(prepare, 0);
+    // Each quick click after the first makes the mascot a bit more pixelated, a hint
+    // that something is about to happen
+    if (clicks >= 2 && clicks < 5 && !calm) {
+      addPixelFilters();
+      logoImg.style.filter = `url(#gpx-${[4, 4, 8, 12][clicks - 1]})`;
+    }
     if (clicks >= 5) {
       clicks = 0;
       playIntro();
@@ -31,6 +39,7 @@
     clickTimer = setTimeout(() => {
       if (clicks === 1) window.location.href = logo.getAttribute("href");
       clicks = 0;
+      logoImg.style.filter = "";
     }, 450);
   });
 
@@ -220,7 +229,6 @@
 
   // ---------- Intro: the whole site turns into big pixels, then the window opens ----------
 
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PIXEL_SIZES = [4, 8, 12, 16, 24, 32];
   let introBusy = false;
 
@@ -295,9 +303,16 @@
     return parts;
   }
 
+  // Build the window and draw it once, almost invisible, so the browser sets up
+  // WebGL, the canvas and the fonts before the intro instead of during it
   function prepare() {
-    if (!overlay) buildOverlay();
     addPixelFilters();
+    if (overlay) return;
+    buildOverlay();
+    overlay.classList.add("open", "warm");
+    resetGame();
+    draw();
+    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.remove("open", "warm")));
   }
 
   async function playIntro() {
@@ -322,6 +337,7 @@
     cover.classList.add("gone");
     await wait(400);
     cover.remove();
+    logoImg.style.filter = "";
     introBusy = false;
   }
 
