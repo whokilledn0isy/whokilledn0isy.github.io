@@ -989,7 +989,7 @@ body.game-open {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(5, 3, 12, 0.88);
+  background: rgba(5, 3, 12, 0.96);
 }
 
 .game-overlay.open {
