@@ -105,7 +105,7 @@
           <button class="xp-menu-item" data-action="help">Help</button>
         </div>
         <div class="xp-body">
-          <canvas class="game-canvas" width="${VIEW_W}" height="${VIEW_H}"></canvas>
+          <canvas class="game-canvas" tabindex="-1" width="${VIEW_W}" height="${VIEW_H}"></canvas>
           <div class="game-touch" aria-hidden="true">
             <div class="game-pad">
               <button data-key="left">&#9664;</button>
@@ -273,6 +273,25 @@
     return new Promise((r) => setTimeout(r, ms));
   }
 
+  // A filter on a very tall element makes the browser redraw the whole page and
+  // freezes the animation. So only pieces that are on screen and not much taller
+  // than the window get the pixel filter.
+  function visibleParts() {
+    const parts = [];
+    const vh = window.innerHeight;
+    const walk = (el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh || r.width === 0) return;
+      const kids = Array.from(el.children).filter((k) => !k.matches("script, svg, .game-overlay"));
+      if (r.height <= vh * 1.2 || kids.length === 0) parts.push(el);
+      else kids.forEach(walk);
+    };
+    Array.from(document.body.children)
+      .filter((el) => el.matches("header, main, footer"))
+      .forEach(walk);
+    return parts;
+  }
+
   async function playIntro() {
     if (introBusy || running) return;
     if (calm) {
@@ -281,9 +300,7 @@
     }
     introBusy = true;
     addPixelFilters();
-    const parts = Array.from(document.body.children).filter(
-      (el) => el.matches("header, main, footer, section, .page")
-    );
+    const parts = visibleParts();
     document.body.classList.add("game-intro");
     for (const n of PIXEL_SIZES) {
       parts.forEach((el) => (el.style.filter = `url(#gpx-${n})`));
@@ -307,7 +324,7 @@
     document.body.classList.add("game-open");
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
-    overlay.querySelector(".xp-close").focus();
+    canvas.focus(); // not a button, so Space never presses it by accident
     resetGame();
     state = "title";
     running = true;
@@ -383,6 +400,12 @@
       x: col * T, y: TOP + 6 * T, w: 12, h: 18,
       vx: 0, vy: 0, onGround: false, coyote: 0, buffer: 0, face: 1, squash: 0,
     };
+    // Drop straight onto the ground so the mascot never hangs in the air
+    for (let i = 0; i < 200 && !player.onGround; i++) {
+      player.vy = 4;
+      moveBox(player);
+    }
+    player.vy = 0;
     hurtTimer = 0;
     camX = Math.max(0, player.x - VIEW_W / 3);
   }

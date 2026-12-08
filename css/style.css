@@ -1286,3 +1286,7 @@ body.game-open {
     animation: none;
   }
 }
+
+.game-canvas:focus {
+  outline: 1px solid #aca899;
+}
