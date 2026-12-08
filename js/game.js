@@ -1,4 +1,6 @@
-// Secret mini game. Click the mascot logo 5 times to open it.
+// Secret mini game "N0isy run". Click the mascot logo 5 times to open it.
+// The whole site pixelates, then the game opens in a retro desktop window
+// with light rays behind it.
 // A small pixel platformer starring the mascot: run, jump, collect gems,
 // stomp the glitch blobs and reach the beacon at the end of the level.
 // Arrow keys or A and D to move, Space, W or Up to jump, Esc to close.
@@ -20,7 +22,7 @@
     clearTimeout(clickTimer);
     if (clicks >= 5) {
       clicks = 0;
-      openGame();
+      playIntro();
       return;
     }
     clickTimer = setTimeout(() => {
@@ -77,7 +79,7 @@
 
   // ---------- DOM ----------
 
-  let overlay, canvas, ctx, sprite;
+  let overlay, win, canvas, ctx, sprite, runSheet;
   const keys = { left: false, right: false, jump: false };
   let jumpPressed = false; // true for the frame the jump starts
   let running = false;
@@ -86,34 +88,80 @@
   function buildOverlay() {
     overlay = document.createElement("div");
     overlay.className = "game-overlay";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Mascot run, a secret mini game");
     overlay.innerHTML = `
-      <div class="game-box">
-        <div class="game-bar">
-          <span class="game-title">mascot run</span>
-          <button class="game-close" aria-label="Close the game">esc &times;</button>
-        </div>
-        <canvas class="game-canvas" width="${VIEW_W}" height="${VIEW_H}"></canvas>
-        <div class="game-touch" aria-hidden="true">
-          <div class="game-pad">
-            <button data-key="left">&#9664;</button>
-            <button data-key="right">&#9654;</button>
+      <div class="game-rays" aria-hidden="true"></div>
+      <div class="xp-window" role="dialog" aria-modal="true" aria-label="N0isy run, a secret mini game">
+        <div class="xp-titlebar">
+          <img class="xp-icon" src="images/mascot-sprite.png" alt="">
+          <span class="xp-title">N0isy run</span>
+          <div class="xp-buttons">
+            <button class="xp-btn xp-min" aria-label="Minimize the game"></button>
+            <button class="xp-btn xp-max" aria-label="Make the window bigger"></button>
+            <button class="xp-btn xp-close" aria-label="Close the game"></button>
           </div>
-          <button class="game-jump" data-key="jump">jump</button>
+        </div>
+        <div class="xp-menu">
+          <button class="xp-menu-item" data-action="new">New game</button>
+          <button class="xp-menu-item" data-action="help">Help</button>
+        </div>
+        <div class="xp-body">
+          <canvas class="game-canvas" width="${VIEW_W}" height="${VIEW_H}"></canvas>
+          <div class="game-touch" aria-hidden="true">
+            <div class="game-pad">
+              <button data-key="left">&#9664;</button>
+              <button data-key="right">&#9654;</button>
+            </div>
+            <button class="game-jump" data-key="jump">jump</button>
+          </div>
+        </div>
+        <div class="xp-status">
+          <span class="xp-status-text">Arrows or A and D to run. Space to jump. Esc to close.</span>
+          <span class="xp-status-gems">0 gems</span>
         </div>
       </div>`;
     document.body.appendChild(overlay);
+    win = overlay.querySelector(".xp-window");
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      overlay.querySelector(".xp-status-text").textContent = "Arrows to run. Jump button to jump.";
+    }
 
-    canvas = overlay.querySelector("canvas");
+    // Light rays behind the window, the same ones as on the About page
+    const rays = overlay.querySelector(".game-rays");
+    const addRays = () => window.createLightRays && window.createLightRays(rays, { intensity: 0.8, theme: "dark" });
+    if (window.createLightRays) addRays();
+    else {
+      const script = document.createElement("script");
+      script.src = "js/light-rays.js?v=3";
+      script.onload = addRays;
+      document.head.appendChild(script);
+    }
+
+    canvas = overlay.querySelector(".game-canvas");
     ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false;
 
     sprite = new Image();
     sprite.src = "images/mascot-sprite.png"; // small hand made version of the logo
+    runSheet = new Image();
+    runSheet.src = "images/mascot-run.png?v=1"; // the same mascot with legs, frame by frame
 
-    overlay.querySelector(".game-close").addEventListener("click", closeGame);
+    overlay.querySelector(".xp-close").addEventListener("click", closeGame);
+    overlay.querySelector(".xp-min").addEventListener("click", minimizeGame);
+    overlay.querySelector(".xp-max").addEventListener("click", () => win.classList.toggle("max"));
+    overlay.querySelector(".xp-titlebar").addEventListener("dblclick", () => win.classList.toggle("max"));
+    overlay.querySelector('[data-action="new"]').addEventListener("click", (e) => {
+      resetGame();
+      state = "play";
+      e.currentTarget.blur();
+    });
+    overlay.querySelector('[data-action="help"]').addEventListener("click", (e) => {
+      const status = overlay.querySelector(".xp-status-text");
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      status.textContent = touch
+        ? "Use the arrows to run and the jump button to jump. Jump on glitches, grab gems, reach the beacon."
+        : "Arrows or A and D to run. Space, W or Up to jump. Jump on glitches, grab gems, reach the beacon.";
+      e.currentTarget.blur();
+    });
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) closeGame();
     });
@@ -167,13 +215,99 @@
     if (key) keys[key] = false;
   }
 
+  // ---------- Intro: the whole site turns into big pixels, then the window opens ----------
+
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PIXEL_SIZES = [4, 8, 12, 16, 24, 32];
+  let introBusy = false;
+
+  function addPixelFilters() {
+    if (document.getElementById("gpx-4")) return;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.position = "absolute";
+    svg.innerHTML = PIXEL_SIZES.map((n) => {
+      const h = n / 2;
+      return `<filter id="gpx-${n}" x="0" y="0" width="100%" height="100%">` +
+        `<feFlood x="${h}" y="${h}" width="1" height="1"/><feComposite width="${n}" height="${n}"/>` +
+        `<feTile result="grid"/><feComposite in="SourceGraphic" in2="grid" operator="in"/>` +
+        `<feMorphology operator="dilate" radius="${h}"/></filter>`;
+    }).join("");
+    document.body.appendChild(svg);
+  }
+
+  // Square tiles fill the screen in random order, like an old screen fade
+  function dissolve(duration) {
+    return new Promise((resolve) => {
+      const cover = document.createElement("canvas");
+      cover.className = "game-dissolve";
+      const size = 24;
+      const cols = Math.ceil(window.innerWidth / size);
+      const rows = Math.ceil(window.innerHeight / size);
+      cover.width = cols;
+      cover.height = rows;
+      document.body.appendChild(cover);
+      const c = cover.getContext("2d");
+      c.fillStyle = "#05030c";
+      const cells = [];
+      for (let i = 0; i < cols * rows; i++) cells.push(i);
+      for (let i = cells.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cells[i], cells[j]] = [cells[j], cells[i]];
+      }
+      const start = performance.now();
+      let done = 0;
+      (function step(now) {
+        const target = Math.min(cells.length, Math.floor(((now - start) / duration) * cells.length));
+        for (; done < target; done++) c.fillRect(cells[done] % cols, Math.floor(cells[done] / cols), 1, 1);
+        if (done < cells.length) requestAnimationFrame(step);
+        else resolve(cover);
+      })(start);
+    });
+  }
+
+  function wait(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
+  async function playIntro() {
+    if (introBusy || running) return;
+    if (calm) {
+      openGame();
+      return;
+    }
+    introBusy = true;
+    addPixelFilters();
+    const parts = Array.from(document.body.children).filter(
+      (el) => el.matches("header, main, footer, section, .page")
+    );
+    document.body.classList.add("game-intro");
+    for (const n of PIXEL_SIZES) {
+      parts.forEach((el) => (el.style.filter = `url(#gpx-${n})`));
+      await wait(110);
+    }
+    const cover = await dissolve(450);
+    parts.forEach((el) => (el.style.filter = ""));
+    document.body.classList.remove("game-intro");
+    openGame();
+    await wait(30);
+    cover.classList.add("gone");
+    await wait(400);
+    cover.remove();
+    introBusy = false;
+  }
+
   function openGame() {
     if (!overlay) buildOverlay();
+    win.classList.remove("min");
     overlay.classList.add("open");
     document.body.classList.add("game-open");
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
-    overlay.querySelector(".game-close").focus();
+    overlay.querySelector(".xp-close").focus();
     resetGame();
     state = "title";
     running = true;
@@ -186,11 +320,18 @@
     running = false;
     cancelAnimationFrame(frameId);
     overlay.classList.remove("open");
+    win.classList.remove("min", "max");
     document.body.classList.remove("game-open");
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
     keys.left = keys.right = keys.jump = false;
     logo.focus();
+  }
+
+  // Minimize shrinks the window into the corner, then closes the game
+  function minimizeGame() {
+    win.classList.add("min");
+    setTimeout(closeGame, calm ? 0 : 320);
   }
 
   // Pause when the tab is hidden
@@ -337,6 +478,7 @@
     moveBox(p);
     if (!wasOnGround && p.onGround) p.squash = 6; // squash on landing
     p.squash += p.squash > 0 ? -1 : p.squash < 0 ? 1 : 0;
+    p.frame = playerFrame(p);
 
     // Fell into a gap
     if (p.y > VIEW_H + 20) hurt();
@@ -520,25 +662,42 @@
     ctx.fillRect(x + 16, y + 5 + wave, 2, 2);
   }
 
+  // Frames in images/mascot-run.png: idle, 4 run steps, jump, fall
+  const FW = 15;
+  const FH = 23;
+  let runTick = 0;
+
+  function playerFrame(p) {
+    if (!p.onGround) return p.vy < 0 ? 5 : 6;
+    if (Math.abs(p.vx) > 0.3) {
+      runTick += Math.abs(p.vx);
+      return 1 + (Math.floor(runTick / 7) % 4);
+    }
+    runTick = 0;
+    return 0;
+  }
+
   function drawPlayer() {
     const p = player;
+    const frame = p.frame || 0;
     if (hurtTimer > 0 && Math.floor(hurtTimer / 4) % 2 === 0) return; // blink after a hit
     // Squash and stretch, in whole pixels
-    let w = 15;
-    let h = 21;
+    let w = FW;
+    let h = FH;
     if (p.squash > 0) { w += 3; h -= 3; }
     if (p.squash < 0) { w -= 2; h += 3; }
-    if (!p.onGround && p.squash === 0) { w -= 1; h += 1; }
     const x = Math.round(p.x - camX + p.w / 2 - w / 2);
-    const y = Math.round(p.y + p.h - h);
+    const y = Math.round(p.y + p.h - h + 1);
+    const src = runSheet.complete && runSheet.naturalWidth ? runSheet : null;
     ctx.save();
     if (p.face < 0) {
       ctx.translate(x + w, y);
       ctx.scale(-1, 1);
-      ctx.drawImage(sprite, 0, 0, w, h);
     } else {
-      ctx.drawImage(sprite, x, y, w, h);
+      ctx.translate(x, y);
     }
+    if (src) ctx.drawImage(src, frame * FW, 0, FW, FH, 0, 0, w, h);
+    else ctx.drawImage(sprite, 0, 0, w, h);
     ctx.restore();
   }
 
@@ -552,7 +711,13 @@
     ctx.fillText(str, x, y);
   }
 
+  let shownGems = -1;
+
   function drawHud() {
+    if (shownGems !== gemCount) {
+      shownGems = gemCount;
+      overlay.querySelector(".xp-status-gems").textContent = `${gemCount} of ${gemTotal} gems`;
+    }
     drawGem(6, 6);
     text(`${gemCount}/${gemTotal}`, 18, 5, 8);
     for (let i = 0; i < lives; i++) ctx.drawImage(sprite, VIEW_W - 16 - i * 14, 3, 10, 14);
@@ -590,7 +755,7 @@
     const go = touch ? "tap jump to start" : "press space to start";
     if (state === "title") {
       panel([
-        { t: "mascot run", s: 16 },
+        { t: "n0isy run", s: 16 },
         { t: "collect gems. stomp the glitches." },
         { t: "reach the beacon." },
         { t: go },

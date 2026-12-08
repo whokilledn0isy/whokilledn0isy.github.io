@@ -975,10 +975,26 @@ em {
   }
 }
 
-/* ---------- Secret mini game (5 clicks on the mascot) ---------- */
+/* ---------- Secret mini game "N0isy run" (5 clicks on the mascot) ---------- */
 
 body.game-open {
   overflow: hidden;
+}
+
+/* Tiles that cover the screen during the intro */
+.game-dissolve {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 120;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: opacity 0.35s steps(4);
+}
+
+.game-dissolve.gone {
+  opacity: 0;
 }
 
 .game-overlay {
@@ -989,48 +1005,200 @@ body.game-open {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(5, 3, 12, 0.96);
+  background: #05030c;
 }
 
 .game-overlay.open {
   display: flex;
 }
 
-.game-box {
-  width: min(960px, 100%);
+.game-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.game-rays canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* A desktop window in the style of early 2000s systems, drawn with CSS only */
+.xp-window {
+  --xp-blue: #0a3fd6;
+  position: relative;
+  width: min(960px, 100%, (100vh - 9rem) * 16 / 9);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  background: #ece9d8;
+  border: 3px solid var(--xp-blue);
+  border-top: 0;
+  border-radius: 9px 9px 0 0;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px #001a8c;
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  color: #111;
+  animation: xp-open 0.3s steps(5) both;
+  transform-origin: 50% 50%;
 }
 
-.game-bar {
+.xp-window.max {
+  width: min(100vw - 1rem, (100vh - 7rem) * 16 / 9);
+}
+
+.xp-window.min {
+  animation: xp-min 0.3s steps(5) both;
+  transform-origin: 0 100%;
+}
+
+@keyframes xp-open {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes xp-min {
+  to { transform: translate(-30vw, 40vh) scale(0.05); opacity: 0; }
+}
+
+.xp-titlebar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  color: #f3f0f8;
-  font-family: "Silkscreen", ui-monospace, monospace;
+  gap: 0.4rem;
+  height: 30px;
+  margin: 0 -3px;
+  padding: 0 5px 0 7px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #3d95ff 0%, #0a5ef4 9%, #0553e6 45%, #0560f4 88%, #003cd0 100%);
+  border: 1px solid #002bb3;
+  border-bottom: 0;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.game-title {
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
+.xp-icon {
+  width: 13px;
+  height: 18px;
+  image-rendering: pixelated;
 }
 
-.game-close {
-  font: inherit;
-  font-size: 0.8rem;
-  color: #f3f0f8;
-  background: #35215f;
-  border: 0;
-  padding: 0.4rem 0.8rem;
+.xp-title {
+  flex: 1;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 #0a1a7a;
+  white-space: nowrap;
+}
+
+.xp-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.xp-btn {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #5c93ff 0%, #2665ee 45%, #1b52dc 100%);
+  box-shadow: inset -1px -1px 2px rgba(0, 20, 120, 0.5), inset 1px 1px 2px rgba(255, 255, 255, 0.45);
   cursor: pointer;
-  box-shadow: 0 0 0 2px #0c0818, 0 4px 0 #0c0818;
 }
 
-.game-close:hover,
-.game-close:focus-visible {
-  background: #4a2e85;
+.xp-btn:hover {
+  filter: brightness(1.15);
+}
+
+.xp-btn:active {
+  filter: brightness(0.9);
+}
+
+.xp-btn::before,
+.xp-btn::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+}
+
+/* Minimize: a short bar at the bottom */
+.xp-min::before {
+  left: 5px;
+  bottom: 5px;
+  width: 7px;
+  height: 3px;
+}
+
+.xp-min::after {
+  display: none;
+}
+
+/* Maximize: a box with a thick top edge */
+.xp-max::before {
+  inset: 4px;
+  background: transparent;
+  border: 1px solid #fff;
+  border-top-width: 3px;
+}
+
+.xp-max::after {
+  display: none;
+}
+
+/* Close: red with a white cross */
+.xp-close {
+  background: linear-gradient(180deg, #f08a6b 0%, #e0532d 45%, #c43a17 100%);
+  box-shadow: inset -1px -1px 2px rgba(110, 20, 0, 0.5), inset 1px 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.xp-close::before,
+.xp-close::after {
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 2px;
+  margin: -1px 0 0 -6.5px;
+}
+
+.xp-close::before { transform: rotate(45deg); }
+.xp-close::after { transform: rotate(-45deg); }
+
+.xp-btn:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: 1px;
+}
+
+.xp-menu {
+  display: flex;
+  gap: 2px;
+  padding: 2px 3px;
+  border-bottom: 1px solid #d0ccb8;
+}
+
+.xp-menu-item {
+  font: inherit;
+  font-size: 12px;
+  color: #111;
+  background: none;
+  border: 1px solid transparent;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.xp-menu-item:hover,
+.xp-menu-item:focus-visible {
+  background: #316ac5;
+  color: #fff;
   outline: none;
+}
+
+.xp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 6px;
 }
 
 .game-canvas {
@@ -1038,8 +1206,32 @@ body.game-open {
   aspect-ratio: 16 / 9;
   image-rendering: pixelated;
   background: #0c0818;
-  box-shadow: 0 0 0 2px #35215f, 0 0 0 4px #0c0818, 0 24px 60px rgba(0, 0, 0, 0.6);
+  /* Sunken frame, like a control set into the window */
+  border: 2px solid;
+  border-color: #7f7c6e #fff #fff #7f7c6e;
+  outline: 1px solid #aca899;
   touch-action: none;
+}
+
+.xp-status {
+  display: flex;
+  gap: 3px;
+  padding: 0 3px 3px;
+  font-size: 11px;
+  color: #222;
+}
+
+.xp-status span {
+  padding: 2px 6px;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-status-text {
+  flex: 1;
 }
 
 /* Touch buttons show only on touch screens */
@@ -1054,6 +1246,8 @@ body.game-open {
 
 @media (pointer: coarse) {
   .game-touch { display: flex; }
+  .xp-window { width: min(960px, 100%); }
+  .xp-window.max { width: 100%; }
 }
 
 .game-pad {
@@ -1061,25 +1255,34 @@ body.game-open {
   gap: 0.75rem;
 }
 
+/* Chunky old style push buttons */
 .game-touch button {
   width: 64px;
-  height: 64px;
-  font-family: "Silkscreen", ui-monospace, monospace;
-  font-size: 1.1rem;
-  color: #f3f0f8;
-  background: #35215f;
-  border: 0;
-  box-shadow: 0 0 0 2px #0c0818, 0 5px 0 #0c0818;
+  height: 56px;
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111;
+  background: linear-gradient(180deg, #fff 0%, #ece9d8 80%, #d6d0c0 100%);
+  border: 1px solid #003c74;
+  border-radius: 4px;
   touch-action: none;
 }
 
 .game-touch .game-jump {
   width: 96px;
-  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
 }
 
 .game-touch button.down {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 2px #0c0818, 0 2px 0 #0c0818;
-  background: #4a2e85;
+  background: linear-gradient(180deg, #d6d0c0 0%, #e3e0d0 100%);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-window,
+  .xp-window.min {
+    animation: none;
+  }
 }
