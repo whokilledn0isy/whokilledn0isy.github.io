@@ -66,6 +66,7 @@ GitHub Pages updates the live site a minute or two after the push.
 
 ## Secret
 
-Click the mascot in the top left corner 5 times quickly. A small pixel platformer opens.
+Click the mascot in the top left corner 5 times quickly. The whole site turns into big pixels,
+then N0isy run opens in an old style desktop window with light rays behind it.
 Run with the arrow keys or A and D, jump with Space, W or Up, and close it with Esc.
 On a phone there are touch buttons under the game.
