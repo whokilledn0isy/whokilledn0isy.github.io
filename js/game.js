@@ -169,7 +169,7 @@
     if (window.createVelaris) addBackdrop();
     else {
       const script = document.createElement("script");
-      script.src = "js/velaris.js?v=3";
+      script.src = "js/velaris.js?v=4";
       script.onload = addBackdrop;
       document.head.appendChild(script);
     }

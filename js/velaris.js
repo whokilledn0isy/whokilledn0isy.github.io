@@ -157,8 +157,13 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
+    // The gradient moves slowly, so about 30 frames a second is plenty and saves power
+    let last = 0;
     function loop(t) {
-      draw(t);
+      if (t - last > 30) {
+        draw(t);
+        last = t;
+      }
       frame = onScreen && !document.hidden ? requestAnimationFrame(loop) : null;
     }
 
