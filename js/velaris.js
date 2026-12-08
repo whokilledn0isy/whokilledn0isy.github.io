@@ -1,4 +1,4 @@
-// Moving purple gradient behind the hero on About and Projects, and behind the secret game.
+// Moving purple gradient behind every page and behind the secret game.
 // Plain WebGL port of the Velaris React component: three layers of simplex noise
 // blend four colors, with a soft glow in the middle and a little film grain.
 // It draws at low resolution (the gradient is soft anyway), stops when it is off
@@ -190,5 +190,8 @@
   }
 
   window.createVelaris = createVelaris;
-  document.querySelectorAll(".velaris").forEach((el) => createVelaris(el));
+  // The page background covers the whole window, so it draws at an even lower resolution
+  document.querySelectorAll(".velaris").forEach((el) =>
+    createVelaris(el, el.classList.contains("page-bg") ? { scale: 0.35 } : {})
+  );
 })();
