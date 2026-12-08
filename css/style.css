@@ -562,7 +562,7 @@ em {
 
 .card-img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9; /* the same shape as a YouTube thumbnail, so nothing is cut off */
   object-fit: cover;
   border-radius: 16px;
 }
