@@ -15,6 +15,8 @@
 
   const logoImg = logo.querySelector("img") || logo;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Safari draws SVG pixel filters slowly and wrongly, so it gets an intro without them
+  const webkit = document.documentElement.classList.contains("webkit");
   let clicks = 0;
   let clickTimer = null;
 
@@ -24,10 +26,10 @@
     clearTimeout(clickTimer);
     // From the second quick click, get the game ready in the background, so the
     // window and its light rays do not make the intro stutter later
-    if (clicks === 2) setTimeout(prepare, 0);
+    if (clicks === 2) setTimeout(safePrepare, 0);
     // Each quick click after the first makes the mascot a bit more pixelated, a hint
     // that something is about to happen
-    if (clicks >= 2 && clicks < 5 && !calm) {
+    if (clicks >= 2 && clicks < 5 && !calm && !webkit) {
       addPixelFilters();
       logoImg.style.filter = `url(#gpx-${[4, 4, 8, 12][clicks - 1]})`;
     }
@@ -251,7 +253,7 @@
   }
 
   // Square tiles fill the screen in random order, like an old screen fade
-  function dissolve(duration) {
+  function dissolve(duration, colorful) {
     return new Promise((resolve) => {
       const cover = document.createElement("canvas");
       cover.className = "game-dissolve";
@@ -265,6 +267,8 @@
       c.fillStyle = "#05030c";
       const cells = [];
       for (let i = 0; i < cols * rows; i++) cells.push(i);
+      // In Safari the tiles first flash in site colors, which looks like the page breaking into pixels
+      const shades = ["#5b21b6", "#7c5ce0", "#c4b5fd", "#2a1a52", "#1b1036"];
       for (let i = cells.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [cells[i], cells[j]] = [cells[j], cells[i]];
@@ -273,9 +277,22 @@
       let done = 0;
       (function step(now) {
         const target = Math.min(cells.length, Math.floor(((now - start) / duration) * cells.length));
-        for (; done < target; done++) c.fillRect(cells[done] % cols, Math.floor(cells[done] / cols), 1, 1);
+        for (; done < target; done++) {
+          const cell = cells[done];
+          if (colorful) {
+            c.fillStyle = shades[cell % shades.length];
+            c.fillRect(cell % cols, Math.floor(cell / cols), 1, 1);
+            const back = cells[Math.floor(done * 0.6)]; // older tiles turn dark
+            c.fillStyle = "#05030c";
+            c.fillRect(back % cols, Math.floor(back / cols), 1, 1);
+          } else c.fillRect(cell % cols, Math.floor(cell / cols), 1, 1);
+        }
         if (done < cells.length) requestAnimationFrame(step);
-        else resolve(cover);
+        else {
+          c.fillStyle = "#05030c";
+          c.fillRect(0, 0, cols, rows);
+          resolve(cover);
+        }
       })(start);
     });
   }
@@ -311,8 +328,16 @@
     buildOverlay();
     overlay.classList.add("open", "warm");
     resetGame();
-    draw();
+    if (sprite.naturalWidth) draw();
     requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.remove("open", "warm")));
+  }
+
+  function safePrepare() {
+    try {
+      prepare();
+    } catch (err) {
+      console.warn("N0isy run could not get ready early", err);
+    }
   }
 
   async function playIntro() {
@@ -322,22 +347,30 @@
       return;
     }
     introBusy = true;
-    prepare();
-    const parts = visibleParts();
-    document.body.classList.add("game-intro");
-    for (const n of PIXEL_SIZES) {
-      parts.forEach((el) => (el.style.filter = `url(#gpx-${n})`));
-      await wait(110);
+    let cover = null;
+    let parts = [];
+    try {
+      safePrepare();
+      if (!webkit) {
+        parts = visibleParts();
+        for (const n of PIXEL_SIZES) {
+          parts.forEach((el) => (el.style.filter = `url(#gpx-${n})`));
+          await wait(110);
+        }
+      }
+      cover = await dissolve(webkit ? 700 : 450, webkit);
+    } catch (err) {
+      console.warn("N0isy run intro failed, opening the game anyway", err);
     }
-    const cover = await dissolve(450);
     parts.forEach((el) => (el.style.filter = ""));
-    document.body.classList.remove("game-intro");
-    openGame();
-    await wait(30);
-    cover.classList.add("gone");
-    await wait(400);
-    cover.remove();
     logoImg.style.filter = "";
+    openGame();
+    if (cover) {
+      await wait(30);
+      cover.classList.add("gone");
+      await wait(400);
+      cover.remove();
+    }
     introBusy = false;
   }
 
@@ -744,7 +777,7 @@
       ctx.translate(x, y);
     }
     if (src) ctx.drawImage(src, frame * FW, 0, FW, FH, 0, 0, w, h);
-    else ctx.drawImage(sprite, 0, 0, w, h);
+    else if (sprite.naturalWidth) ctx.drawImage(sprite, 0, 0, w, h);
     ctx.restore();
   }
 
@@ -767,7 +800,7 @@
     }
     drawGem(6, 6);
     text(`${gemCount}/${gemTotal}`, 18, 5, 8);
-    for (let i = 0; i < lives; i++) ctx.drawImage(sprite, VIEW_W - 16 - i * 14, 3, 10, 14);
+    if (sprite.naturalWidth) for (let i = 0; i < lives; i++) ctx.drawImage(sprite, VIEW_W - 16 - i * 14, 3, 10, 14);
   }
 
   function panel(lines) {
@@ -839,7 +872,11 @@
       updateParticles();
       acc -= STEP;
     }
-    if (sprite.complete) draw();
+    try {
+      if (sprite.complete && sprite.naturalWidth) draw();
+    } catch (err) {
+      console.warn("N0isy run frame failed", err); // keep the game going
+    }
     frameId = requestAnimationFrame(loop);
   }
 })();
