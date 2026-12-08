@@ -51,8 +51,8 @@ The home page has a soft purple liquid background that follows your mouse. About
 
 ## How to update the site
 
-Text marked with `[Replace this]` is a placeholder. Swap it for your own words.
-To change a photo, put a new file in `images` with the same name, for example `images/profile.jpg`.
+Text lives in the HTML files. Edit it there.
+To change a project image, put a new file in `images` with the same name, for example `images/project4.jpg`.
 
 After a change, save it to GitHub with
 
