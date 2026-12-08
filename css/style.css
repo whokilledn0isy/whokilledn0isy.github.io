@@ -974,3 +974,112 @@ em {
     animation: none;
   }
 }
+
+/* ---------- Secret mini game (5 clicks on the mascot) ---------- */
+
+body.game-open {
+  overflow: hidden;
+}
+
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 3, 12, 0.88);
+}
+
+.game-overlay.open {
+  display: flex;
+}
+
+.game-box {
+  width: min(960px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.game-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f3f0f8;
+  font-family: "Silkscreen", ui-monospace, monospace;
+}
+
+.game-title {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.game-close {
+  font: inherit;
+  font-size: 0.8rem;
+  color: #f3f0f8;
+  background: #35215f;
+  border: 0;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #0c0818, 0 4px 0 #0c0818;
+}
+
+.game-close:hover,
+.game-close:focus-visible {
+  background: #4a2e85;
+  outline: none;
+}
+
+.game-canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  background: #0c0818;
+  box-shadow: 0 0 0 2px #35215f, 0 0 0 4px #0c0818, 0 24px 60px rgba(0, 0, 0, 0.6);
+  touch-action: none;
+}
+
+/* Touch buttons show only on touch screens */
+.game-touch {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+@media (pointer: coarse) {
+  .game-touch { display: flex; }
+}
+
+.game-pad {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.game-touch button {
+  width: 64px;
+  height: 64px;
+  font-family: "Silkscreen", ui-monospace, monospace;
+  font-size: 1.1rem;
+  color: #f3f0f8;
+  background: #35215f;
+  border: 0;
+  box-shadow: 0 0 0 2px #0c0818, 0 5px 0 #0c0818;
+  touch-action: none;
+}
+
+.game-touch .game-jump {
+  width: 96px;
+  font-size: 0.85rem;
+}
+
+.game-touch button.down {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 2px #0c0818, 0 2px 0 #0c0818;
+  background: #4a2e85;
+}
