@@ -16,10 +16,11 @@
   --on-accent: #ffffff;
   --glow: rgba(124, 58, 237, 0.55);
   --hero-ink: #e9ddff;
-  --nav-bg: rgba(7, 6, 10, 0.8);
+  --nav-bg: rgba(10, 6, 20, 0.88);
   --dot: #2a2733;
-  --logo-mark: rgba(255, 255, 255, 0.05); /* footer logo, a quiet mark just above the gradient */
-  --footer-ink: #6c6482;
+  --logo-mark: rgba(255, 255, 255, 0.17);
+  --footer-ink: #8f88a6;
+  --footer-band: rgba(4, 2, 10, 0.6); /* footer strip, darker than the gradient */
   --plate: #35215f;
   --plate-shadow: 0 18px 40px rgba(4, 2, 12, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.5);
   --grad-top: #07060a;
@@ -46,10 +47,11 @@
   --on-accent: #ffffff;
   --glow: rgba(124, 58, 237, 0.35);
   --hero-ink: #2e1065;
-  --nav-bg: rgba(248, 246, 252, 0.85);
+  --nav-bg: rgba(246, 242, 253, 0.9);
   --dot: #d9d2e8;
-  --logo-mark: rgba(46, 16, 101, 0.045);
-  --footer-ink: #9690ab;
+  --logo-mark: rgba(46, 16, 101, 0.24);
+  --footer-ink: #554c75;
+  --footer-band: rgba(255, 255, 255, 0.6); /* footer strip, lighter than the gradient */
   --plate: #3d2770;
   --plate-shadow: 0 18px 40px rgba(30, 15, 60, 0.28), 0 0 0 1px rgba(20, 8, 45, 0.35);
   --grad-top: #f8f6fc;
@@ -662,6 +664,10 @@ em {
   overflow: hidden;
   padding: 5rem 0 3rem;
   border-top: 1px solid var(--faint);
+  /* A calm strip under the moving gradient, so the logo and credits read well */
+  background: var(--footer-band);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
 .footer-inner {
@@ -672,8 +678,7 @@ em {
 }
 
 /* Pixel graffiti logo in the footer. js/pixel-logo.js types it out on a canvas
-   in one quiet color that sits just a little darker (dark theme) or lighter
-   (light theme) than the gradient behind it. */
+   in one quiet color on the footer strip. */
 .footer-logo {
   width: min(560px, 100%);
   aspect-ratio: 248 / 62;
@@ -702,7 +707,7 @@ em {
   white-space: nowrap;
   margin-top: 1rem;
   color: var(--footer-ink);
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 /* ---------- Scroll reveal ---------- */
@@ -1461,8 +1466,13 @@ body.game-open {
   box-shadow: var(--glass-shadow), 0 24px 50px rgba(0, 0, 0, 0.25);
 }
 
+/* The header stays calm. More solid, blur only, so photos passing under it
+   do not show through as bright smudges. */
 .site-header.scrolled {
   border-width: 0 0 1px;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
 .card,
