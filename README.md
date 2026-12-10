@@ -9,7 +9,7 @@ Live site https://whokilledn0isy.github.io
 
 | Page | File | What is on it |
 | --- | --- | --- |
-| Home | `index.html` | Profile photo and a short intro |
+| Home | `index.html` | A short intro and links to About and Projects |
 | About | `about.html` | Background, education, skills and activities |
 | Projects | `projects.html` | Two courses. Principles of Information Systems with Logic Gates, Hour of AI, Robotics and this website, and Public Speaking |
 
@@ -39,7 +39,7 @@ The home page has a soft purple liquid background that follows your mouse. About
 │   ├── blur-text.js   Letter by letter heading animation
 │   ├── pixel-text.js  Pixelate reveal for text under headings
 │   └── game.js        Secret mini game
-├── images           Profile photo, project images and noise texture
+├── images           Logo, mascot, project images and noise texture
 └── README.md
 ```
 
