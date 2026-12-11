@@ -7,6 +7,9 @@
 // On phones there are touch buttons under the game.
 
 (function () {
+  // Images are found next to this script, so the game also works on the 404 page,
+  // which can show up at any address
+  const ROOT = (document.currentScript && document.currentScript.src.split("js/game.js")[0]) || "";
   const logo = document.querySelector(".nav-logo");
   if (!logo) return;
 
@@ -44,6 +47,13 @@
       logoImg.style.filter = "";
     }, 450);
   });
+
+  // Buttons on the page that open the game straight away, for people who
+  // do not know the secret (the Projects card and the About console)
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-play-game]")) playIntro();
+  });
+  window.playN0isyRun = () => playIntro();
 
   // ---------- Level ----------
   // # ground   = block   o gem   e glitch blob   P start   F beacon
@@ -106,7 +116,7 @@
       <div class="game-backdrop" aria-hidden="true"></div>
       <div class="xp-window" role="dialog" aria-modal="true" aria-label="N0isy run, a secret mini game">
         <div class="xp-titlebar">
-          <img class="xp-icon" src="images/mascot-sprite.png" alt="">
+          <img class="xp-icon" src="${ROOT}images/mascot-sprite.png" alt="">
           <span class="xp-title">N0isy run</span>
           <div class="xp-buttons">
             <button class="xp-btn xp-min" aria-label="Minimize the game"></button>
@@ -179,9 +189,9 @@
     ctx.imageSmoothingEnabled = false;
 
     sprite = new Image();
-    sprite.src = "images/mascot-sprite.png"; // small hand made version of the logo
+    sprite.src = ROOT + "images/mascot-sprite.png"; // small hand made version of the logo
     runSheet = new Image();
-    runSheet.src = "images/mascot-run.png?v=1"; // the same mascot with legs, frame by frame
+    runSheet.src = ROOT + "images/mascot-run.png?v=1"; // the same mascot with legs, frame by frame
 
     overlay.querySelector(".xp-buttons .xp-close").addEventListener("click", closeGame);
     overlay.querySelector(".xp-min").addEventListener("click", minimizeGame);
@@ -414,7 +424,10 @@
     introBusy = false;
   }
 
+  let opener = null; // what had focus before the game, it gets focus back on close
+
   function openGame() {
+    opener = document.activeElement;
     if (!overlay) buildOverlay();
     win.classList.remove("min");
     overlay.classList.add("open");
@@ -440,7 +453,7 @@
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
     keys.left = keys.right = keys.jump = false;
-    logo.focus();
+    (opener && opener !== document.body && document.contains(opener) ? opener : logo).focus();
   }
 
   // Minimize shrinks the window into the corner, then closes the game
