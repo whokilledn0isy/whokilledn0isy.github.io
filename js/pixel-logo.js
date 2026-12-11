@@ -23,7 +23,8 @@
   // Footer lines that type out after the logo. Their text is saved and cleared until then.
   const lines = Array.from(document.querySelectorAll(".footer-links a, .footer-links small")).map((el) => {
     const text = el.textContent.replace(/\s+/g, " ").trim();
-    el.setAttribute("aria-label", text);
+    // Links keep their name while the text types out. A small tag cannot take a label.
+    if (el.tagName === "A") el.setAttribute("aria-label", text);
     if (!calm) el.textContent = "";
     return { el, text };
   });

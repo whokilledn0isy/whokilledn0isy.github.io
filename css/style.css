@@ -157,6 +157,42 @@ em {
   letter-spacing: 0.06em;
 }
 
+/* Link for keyboard users that jumps past the header. Hidden until it gets focus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* One clear focus ring for keyboard users on every link and button */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.card:focus-visible {
+  outline-offset: 5px;
+}
+
+/* Buttons that look like the pill links */
+button.pill {
+  cursor: pointer;
+  font-weight: 400;
+}
+
 /* Text the owner still needs to replace */
 .placeholder {
   outline: 1px dashed var(--accent-text);
@@ -447,7 +483,7 @@ em {
 .hero-lead {
   max-width: 520px;
   font-size: 1.1rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--muted);
   margin-bottom: 3.5rem;
 }
@@ -597,6 +633,7 @@ em {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
+.card h2,
 .card h3 {
   font-size: clamp(2rem, 3.6vw, 2.8rem);
   margin-bottom: 1rem;
@@ -609,6 +646,7 @@ em {
 
 .card-img {
   width: 100%;
+  height: auto; /* the width and height in the HTML only reserve space */
   aspect-ratio: 16 / 9; /* the same shape as a YouTube thumbnail, so nothing is cut off */
   object-fit: cover;
   border-radius: 16px;
@@ -726,14 +764,15 @@ em {
 
 /* ---------- Scroll reveal ---------- */
 
-.reveal {
+/* Hidden only when JavaScript runs, so the text is never lost without it */
+.js .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.active {
+.js .reveal.active {
   opacity: 1;
   transform: none;
 }
@@ -778,6 +817,7 @@ em {
 
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .footer-links { align-items: flex-start; }
+  .footer-links small { white-space: normal; }
 
   .section { padding: 5rem 0; }
 
@@ -793,7 +833,7 @@ em {
     animation: none !important;
     transition: none !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- Letter by letter heading animation ---------- */
@@ -1590,4 +1630,167 @@ body.game-open {
   .site-header::before {
     background: var(--glass-solid);
   }
+}
+
+
+/* ---------- Console on the About page ---------- */
+/* A small terminal. Its screen stays dark in both themes, like a real one. */
+
+.section-console {
+  padding-top: 2rem;
+}
+
+.section-console .section-title {
+  margin-bottom: 3rem;
+}
+
+.terminal {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  border-radius: 28px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  overflow: hidden;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+/* Square pixel dots instead of round ones, to match the mascot */
+.terminal-dots i {
+  width: 10px;
+  height: 10px;
+  background: var(--accent-text);
+  opacity: 0.35;
+}
+
+.terminal-dots i:first-child {
+  opacity: 0.9;
+}
+
+.terminal-title {
+  font-family: "Silkscreen", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.terminal-screen {
+  height: 280px;
+  overflow-y: auto;
+  margin: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: #0c0818;
+  color: #e9ddff;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: #3d2770 transparent;
+}
+
+.t-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.t-cmd-line {
+  margin-top: 0.8rem;
+  color: #b197fc;
+}
+
+.t-cmd-line:first-child {
+  margin-top: 0;
+}
+
+/* Blinking block cursor after the last line */
+.terminal-screen::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-top: 0.3rem;
+  background: #b197fc;
+  animation: cursor-blink 1.06s steps(1, end) infinite;
+}
+
+.terminal-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 1rem 1.2rem;
+}
+
+.t-cmd {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--faint);
+  color: var(--ink);
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.t-cmd::before {
+  content: "> ";
+  color: var(--accent-text);
+}
+
+.t-cmd:hover {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+@media (max-width: 760px) {
+  .terminal-screen {
+    height: 240px;
+    margin: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .terminal-cmds {
+    padding: 0 0.75rem 1rem;
+  }
+}
+
+/* ---------- 404 page ---------- */
+
+/* The mascot runs in place, frame by frame from the game sprite sheet */
+.lost-mascot {
+  width: 90px;
+  height: 138px;
+  margin-bottom: 2rem;
+  background: url("../images/mascot-run.png") 0 0 / 630px 138px no-repeat;
+  image-rendering: pixelated;
+  animation: lost-run 0.7s steps(7) infinite;
+}
+
+@keyframes lost-run {
+  to { background-position: -630px 0; }
+}
+
+.lost-code {
+  font-family: "Silkscreen", ui-monospace, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: var(--accent-text);
+  margin-bottom: 1rem;
 }

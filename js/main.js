@@ -10,6 +10,10 @@ if (themeButton) {
     root.setAttribute("data-theme", next);
     localStorage.setItem("theme", next);
 
+    // Browser bar color on phones follows the theme
+    const bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.setAttribute("content", next === "light" ? "#f8f6fc" : "#07060a");
+
     // Short spin as the sun turns into the moon or back
     themeButton.classList.remove("spin");
     void themeButton.offsetWidth; // restart the animation
@@ -21,10 +25,27 @@ if (themeButton) {
 const menuButton = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", open);
+  menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
 if (menuButton && navLinks) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", isOpen);
+  menuButton.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+
+  // Close it with Esc, a tap outside or after picking a page
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navLinks.classList.contains("open")) {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (navLinks.classList.contains("open") && !e.target.closest(".nav")) setMenu(false);
+  });
+  navLinks.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenu(false);
   });
 }
 
@@ -75,14 +96,16 @@ window.addEventListener("scroll", () => {
 });
 updateHeader();
 
-// Live clock in the hero
+// Live clock in the hero. It shows the time in Baku, where I study.
 const clock = document.querySelector(".clock");
 
 function updateClock() {
-  clock.textContent = new Date().toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-  });
+  const options = { hour: "numeric", minute: "2-digit" };
+  try {
+    clock.textContent = new Date().toLocaleTimeString("en-US", { ...options, timeZone: "Asia/Baku" });
+  } catch (err) {
+    clock.textContent = new Date().toLocaleTimeString("en-US", options);
+  }
 }
 
 if (clock) {

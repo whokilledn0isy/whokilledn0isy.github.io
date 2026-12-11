@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>whokilledn0isy | About</title>
   <meta name="description" content="About Platon Kulyba. Background, education, skills and activities.">
+  <meta name="theme-color" content="#07060a">
+  <link rel="canonical" href="https://whokilledn0isy.github.io/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="whokilledn0isy">
+  <meta property="og:title" content="whokilledn0isy | About">
+  <meta property="og:description" content="About Platon Kulyba. Background, education, skills and activities.">
+  <meta property="og:url" content="https://whokilledn0isy.github.io/about.html">
+  <meta property="og:image" content="https://whokilledn0isy.github.io/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -20,15 +31,18 @@
       }
       var saved = localStorage.getItem("theme");
       var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-      document.documentElement.setAttribute("data-theme", saved || (prefersLight ? "light" : "dark"));
+      var theme = saved || (prefersLight ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "light" ? "#f8f6fc" : "#07060a");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Silkscreen&family=Pixelify+Sans:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=40">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Silkscreen&amp;family=Pixelify+Sans:wght@400;500&amp;family=Space+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=41">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="velaris page-bg" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
 
@@ -47,20 +61,20 @@
       <a class="nav-logo" href="index.html" aria-label="whokilledn0isy home">
         <img class="logo-img" src="images/logo.png?v=2" alt="" width="35" height="48">
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
         <li><a href="projects.html">Projects</a></li>
       </ul>
       <div class="nav-actions">
         <a class="icon-btn" href="https://github.com/whokilledn0isy/whokilledn0isy.github.io" target="_blank" rel="noopener" aria-label="GitHub repository of this website"><svg viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M9 0h6v1h-6zM6 1h12v1h-12zM5 2h14v1h-14zM4 3h16v1h-16zM3 4h18v1h-18zM2 5h4v1h-4zM8 5h8v1h-8zM18 5h4v1h-4zM1 6h4v1h-4zM19 6h4v1h-4zM1 7h4v1h-4zM19 7h4v1h-4zM1 8h4v1h-4zM19 8h4v1h-4zM0 9h5v1h-5zM19 9h5v1h-5zM0 10h4v1h-4zM20 10h4v1h-4zM0 11h4v1h-4zM20 11h4v1h-4zM0 12h4v1h-4zM20 12h4v1h-4zM0 13h5v1h-5zM19 13h5v1h-5zM0 14h5v1h-5zM19 14h5v1h-5zM1 15h5v1h-5zM18 15h5v1h-5zM1 16h6v1h-6zM17 16h6v1h-6zM1 17h3v1h-3zM5 17h4v1h-4zM15 17h8v1h-8zM2 18h3v1h-3zM6 18h3v1h-3zM15 18h7v1h-7zM3 19h2v1h-2zM15 19h6v1h-6zM4 20h2v1h-2zM15 20h5v1h-5zM5 21h4v1h-4zM15 21h4v1h-4zM6 22h3v1h-3zM15 22h3v1h-3z"/></svg></a>
-        <button class="icon-btn theme-toggle" aria-label="Switch between dark and light theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M10 3h1v1h-1zM7 4h3v1h-3zM6 5h4v1h-4zM5 6h5v1h-5zM4 7h6v1h-6zM4 8h6v1h-6zM3 9h7v1h-7zM3 10h8v1h-8zM3 11h8v1h-8zM3 12h9v1h-9zM3 13h11v1h-11zM20 13h1v1h-1zM4 14h17v1h-17zM4 15h16v1h-16zM4 16h16v1h-16zM5 17h14v1h-14zM6 18h12v1h-12zM7 19h10v1h-10zM10 20h5v1h-5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M11 0h2v1h-2zM11 1h2v1h-2zM11 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM19 3h2v1h-2zM3 4h3v1h-3zM11 4h2v1h-2zM18 4h3v1h-3zM4 5h3v1h-3zM17 5h3v1h-3zM5 6h2v1h-2zM17 6h2v1h-2zM10 7h4v1h-4zM8 8h8v1h-8zM8 9h8v1h-8zM7 10h10v1h-10zM0 11h5v1h-5zM7 11h10v1h-10zM19 11h5v1h-5zM0 12h5v1h-5zM7 12h10v1h-10zM19 12h5v1h-5zM7 13h10v1h-10zM8 14h8v1h-8zM8 15h8v1h-8zM10 16h4v1h-4zM5 17h2v1h-2zM17 17h2v1h-2zM4 18h3v1h-3zM17 18h3v1h-3zM3 19h3v1h-3zM11 19h2v1h-2zM18 19h3v1h-3zM3 20h2v1h-2zM11 20h2v1h-2zM19 20h2v1h-2zM11 21h2v1h-2zM11 22h2v1h-2zM11 23h2v1h-2z"/></svg></button>
-        <button class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 3h14v1h-14zM1 4h14v1h-14zM1 7h14v1h-14zM1 8h14v1h-14zM1 11h14v1h-14zM1 12h14v1h-14z"/></svg></button>
+        <button type="button" class="icon-btn theme-toggle" aria-label="Switch between dark and light theme"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M10 3h1v1h-1zM7 4h3v1h-3zM6 5h4v1h-4zM5 6h5v1h-5zM4 7h6v1h-6zM4 8h6v1h-6zM3 9h7v1h-7zM3 10h8v1h-8zM3 11h8v1h-8zM3 12h9v1h-9zM3 13h11v1h-11zM20 13h1v1h-1zM4 14h17v1h-17zM4 15h16v1h-16zM4 16h16v1h-16zM5 17h14v1h-14zM6 18h12v1h-12zM7 19h10v1h-10zM10 20h5v1h-5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M11 0h2v1h-2zM11 1h2v1h-2zM11 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM19 3h2v1h-2zM3 4h3v1h-3zM11 4h2v1h-2zM18 4h3v1h-3zM4 5h3v1h-3zM17 5h3v1h-3zM5 6h2v1h-2zM17 6h2v1h-2zM10 7h4v1h-4zM8 8h8v1h-8zM8 9h8v1h-8zM7 10h10v1h-10zM0 11h5v1h-5zM7 11h10v1h-10zM19 11h5v1h-5zM0 12h5v1h-5zM7 12h10v1h-10zM19 12h5v1h-5zM7 13h10v1h-10zM8 14h8v1h-8zM8 15h8v1h-8zM10 16h4v1h-4zM5 17h2v1h-2zM17 17h2v1h-2zM4 18h3v1h-3zM17 18h3v1h-3zM3 19h3v1h-3zM11 19h2v1h-2zM18 19h3v1h-3zM3 20h2v1h-2zM11 20h2v1h-2zM19 20h2v1h-2zM11 21h2v1h-2zM11 22h2v1h-2zM11 23h2v1h-2z"/></svg></button>
+        <button type="button" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 3h14v1h-14zM1 4h14v1h-14zM1 7h14v1h-14zM1 8h14v1h-14zM1 11h14v1h-14zM1 12h14v1h-14z"/></svg></button>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero hero-small">
       <div class="orb orb-left" aria-hidden="true"></div>
       <div class="orb orb-right" aria-hidden="true"></div>
@@ -112,6 +126,22 @@
         </section>
       </div>
     </section>
+
+    <!-- Console that prints the blocks above as commands. js/terminal.js fills it in. -->
+    <section class="section section-console" hidden data-console>
+      <div class="container">
+        <p class="eyebrow reveal">Try it</p>
+        <h2 class="section-title blur-in">Ask the <em>console.</em></h2>
+        <div class="terminal reveal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="terminal-dots"><i></i><i></i><i></i></span>
+            <span class="terminal-title">n0isy@portfolio:~</span>
+          </div>
+          <div class="terminal-screen" role="log" aria-live="polite" aria-label="Console output" tabindex="0"></div>
+          <div class="terminal-cmds" role="group" aria-label="Commands"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -126,11 +156,12 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
   <script src="js/velaris.js?v=4"></script>
   <script src="js/blur-text.js?v=2"></script>
   <script src="js/pixel-text.js?v=2"></script>
-  <script src="js/game.js?v=9"></script>
-  <script src="js/pixel-logo.js?v=3"></script>
+  <script src="js/game.js?v=10"></script>
+  <script src="js/pixel-logo.js?v=4"></script>
+  <script src="js/terminal.js?v=1"></script>
 </body>
 </html>
